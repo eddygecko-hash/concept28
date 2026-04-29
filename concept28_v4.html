@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Concept 28 · Golf Pricing Model</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#1b2d3e;--gd:#141f29;--gm:#243b4e;
+  --red:#c8102e;--gold:#e0991a;--gold2:#f5c842;
+  --blue:#1a6fb0;--blue2:#155990;--bsel:#c8102e;
+  --white:#fff;--bg:#f4f6f8;--card:#fff;
+  --txt:#1c2630;--txt2:#4a5a6a;--txt3:#8a9aaa;
+  --brd:#dde3ea;--brd2:#c8d0da;--row:#f8fafc;
+  --grn:#22863a;--mono:'JetBrains Mono',monospace;
+  --sans:'Barlow',sans-serif;--cond:'Barlow Condensed',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);font-size:13px;background:var(--bg);color:var(--txt);min-height:100vh;}
+button,select,input{font-family:var(--sans);}
+a{text-decoration:none;}
+
+/* ── NAV ── */
+nav{background:var(--g);height:52px;display:flex;align-items:center;padding:0 20px;gap:0;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.brand{font-family:var(--cond);font-size:22px;font-weight:800;color:#fff;letter-spacing:.08em;margin-right:24px;white-space:nowrap;}
+.brand em{color:var(--gold);font-style:normal;}
+.nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);background:none;border:none;padding:6px 12px;border-radius:3px;cursor:pointer;white-space:nowrap;transition:all .12s;}
+.nl:hover{color:#fff;background:rgba(255,255,255,.1);}
+.nl.on{color:var(--gold);background:rgba(255,193,7,.12);}
+.nav-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.fmt-sel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:11px;padding:4px 8px;border-radius:3px;cursor:pointer;}
+.fmt-sel option{background:var(--g);}
+.slip-btn{background:var(--gold);color:var(--g);border:none;padding:6px 14px;font-family:var(--cond);font-size:13px;font-weight:800;letter-spacing:.06em;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.slip-ct{background:var(--g);color:var(--gold);font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+/* ── LAYOUT ── */
+.layout{display:flex;min-height:calc(100vh - 52px);}
+.main{flex:1;min-width:0;overflow-y:auto;max-height:calc(100vh - 52px);}
+.main::-webkit-scrollbar{width:5px;}.main::-webkit-scrollbar-thumb{background:#c8d0da;}
+
+/* ── LANDING ── */
+.hero{background:linear-gradient(135deg,var(--g) 0%,#0d1f2e 100%);padding:52px 40px 48px;position:relative;overflow:hidden;}
+.hero::before{content:'28';position:absolute;right:-20px;top:-30px;font-family:var(--cond);font-size:240px;font-weight:800;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;}
+.hero-in{position:relative;z-index:1;max-width:900px;}
+.hero-tag{font-family:var(--cond);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero-h1{font-family:var(--cond);font-size:52px;font-weight:800;color:#fff;line-height:1.05;margin-bottom:8px;}
+.hero-h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.55);margin-bottom:32px;line-height:1.6;max-width:560px;}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;}
+.hs{border-left:3px solid var(--gold);padding-left:14px;}
+.hs-v{font-family:var(--cond);font-size:36px;font-weight:800;color:var(--gold);line-height:1;}
+.hs-l{font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
+
+/* ── PROBLEM STATEMENT ── */
+.problem{background:var(--white);border-bottom:2px solid var(--brd);}
+.problem-in{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.prob-l{padding:40px 40px;border-right:1px solid var(--brd);}
+.prob-r{padding:40px 40px;background:var(--gd);}
+.prob-tag{font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);margin-bottom:10px;}
+.prob-tag.w{color:rgba(255,255,255,.35);}
+.prob-h{font-family:var(--cond);font-size:26px;font-weight:800;color:var(--txt);margin-bottom:16px;line-height:1.1;}
+.prob-h.w{color:#fff;}
+.prob-body{font-size:13px;color:var(--txt2);line-height:1.7;}
+.prob-body.w{color:rgba(255,255,255,.65);}
+.market-list{list-style:none;margin-top:16px;}
+.market-list li{font-size:13px;color:var(--txt2);padding:6px 0;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:10px;}
+.market-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--brd2);flex-shrink:0;}
+.market-list.w li{color:rgba(255,255,255,.7);border-bottom-color:rgba(255,255,255,.1);}
+.market-list.w li::before{background:var(--gold);}
+.time-badge{display:inline-flex;align-items:center;gap:6px;background:#fff3cd;border:1px solid #ffc107;color:#856404;font-size:11px;font-weight:600;padding:5px 12px;border-radius:3px;margin-bottom:16px;}
+.solution-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(34,134,58,.15);border:1px solid rgba(34,134,58,.3);color:#6dffb3;font-size:11px;font-weight:600;padding:5px 12px;border-radius:3px;margin-bottom:16px;}
+
+/* ── MARKET GRID ── */
+.mktgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--brd);border-top:1px solid var(--brd);}
+.mg-card{background:var(--white);padding:20px;cursor:pointer;transition:all .15s;border-top:3px solid transparent;}
+.mg-card:hover{background:var(--row);border-top-color:var(--blue);}
+.mg-ico{font-size:22px;margin-bottom:8px;}
+.mg-t{font-family:var(--cond);font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px;}
+.mg-d{font-size:11px;color:var(--txt3);line-height:1.4;}
+.mg-tag{font-family:var(--mono);font-size:9px;color:var(--gold);margin-top:6px;font-weight:600;}
+
+/* ── MARKETS PAGE ── */
+.pg{display:none;}.pg.on{display:block;}
+.pg-hdr{background:var(--g);padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);}
+.pg-title{font-family:var(--cond);font-size:22px;font-weight:800;color:#fff;}
+.pg-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;}
+
+/* ── COUPON ── */
+.cpn{background:var(--card);margin-bottom:3px;border-radius:0;}
+.cpn-hdr{background:var(--g);color:#fff;padding:9px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;transition:background .1s;}
+.cpn-hdr:hover{background:var(--gm);}
+.cpn-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+.cpn-title{font-family:var(--cond);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;flex:1;}
+.cpn-src{font-size:9px;color:rgba(255,255,255,.3);margin-right:4px;}
+.cpn-chev{font-size:9px;color:rgba(255,255,255,.35);transition:transform .18s;}
+.cpn-chev.open{transform:rotate(180deg);}
+.cpn-body{display:none;}.cpn-body.open{display:block;}
+
+/* ── INNER TABS ── */
+.itabs{display:flex;background:#eaeaf2;border-bottom:2px solid var(--brd);padding:0 10px;}
+.itab{padding:7px 13px;font-size:10.5px;font-weight:700;color:var(--txt3);cursor:pointer;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .12s;}
+.itab.on{color:var(--blue);border-bottom-color:var(--blue);}
+.ipane{display:none;}.ipane.on{display:block;}
+
+/* ── TABLE ── */
+.mt{width:100%;border-collapse:collapse;font-size:12px;}
+.mt th{background:#eef0f5;padding:5px 8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--txt3);text-align:center;border-bottom:1px solid var(--brd);}
+.mt th.l{text-align:left;}
+.mt td{padding:5px 8px;border-bottom:1px solid var(--brd);text-align:center;vertical-align:middle;}
+.mt td.l{text-align:left;}
+.mt tr:nth-child(even) td{background:var(--row);}
+.mt tr:hover td{background:#eef4ff;}
+.rnk{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#dde3ea;color:var(--txt3);font-size:9px;font-weight:700;margin-right:4px;}
+.rnk.top{background:var(--gold);color:#fff;}
+.info-pill{background:#e0f0ff;color:#1a6fb0;font-size:9px;font-weight:600;padding:1px 5px;border-radius:8px;margin-left:3px;}
+.notice{background:#fffbe6;border-left:3px solid var(--gold);padding:5px 12px;font-size:11px;color:#7a6010;border-bottom:1px solid var(--brd);}
+.sub-hdr{background:#eef0f5;padding:5px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--txt3);border-bottom:1px solid var(--brd);border-top:1px solid var(--brd);}
+
+/* ── OC BUTTON ── */
+.oc{background:var(--blue);color:#fff;border:1px solid var(--blue2);border-radius:2px;padding:3px 9px;font-family:var(--mono);font-size:11px;font-weight:600;cursor:pointer;transition:background .1s;white-space:nowrap;min-width:46px;}
+.oc:hover{background:var(--blue2);}.oc.sel{background:var(--bsel);border-color:#a30c24;}
+.oc.grn{background:#156010;border-color:#0f4a0c;}.oc.enh{background:var(--gold);border-color:#b8780e;color:#000;}
+.oc.enh.sel{background:var(--bsel);color:#fff;border-color:#a30c24;}.oc.lo{background:var(--blue);}.oc.hi{background:#b81c2c;}
+.oc.nil{background:#dde;border-color:#ccd;color:#aab;cursor:default;pointer-events:none;}
+
+/* ── GROUP CARDS ── */
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:12px;}
+.gc{border:1px solid var(--brd);border-radius:4px;overflow:hidden;}
+.gc-h{background:var(--g);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;}
+.gc-hn{font-family:var(--cond);font-size:12px;font-weight:700;color:#fff;}
+.gc-lbl{font-size:8px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;}
+.gc-row{padding:7px 12px;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:8px;}
+.gc-row:last-of-type{border-bottom:none;}.gc-row:hover{background:var(--row);}
+.gc-inf{flex:1;min-width:0;}
+.gc-nm{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gc-nat{font-size:10px;color:var(--txt3);}
+.tie-row{padding:6px 12px;background:var(--row);border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;}
+.tie-lbl{font-size:10px;font-style:italic;color:var(--txt3);}
+.side-box{background:var(--row);padding:8px 12px;border-top:1px solid var(--brd);}
+.side-h{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-bottom:6px;}
+.side-r{display:flex;align-items:center;gap:4px;margin-bottom:5px;flex-wrap:wrap;}
+.side-nm{font-size:11px;color:var(--txt2);min-width:100px;font-weight:600;}
+.side-mk{font-size:9px;color:var(--txt3);margin-right:2px;}
+
+/* ── OUTROW ── */
+.out-row{display:flex;align-items:center;padding:6px 12px;border-bottom:1px solid var(--brd);background:var(--card);gap:8px;}
+.out-row:nth-child(even){background:var(--row);}.out-row:hover{background:#eef4ff;}
+.out-name{flex:1;font-size:12px;color:var(--txt);}
+.sr-row{display:flex;align-items:center;padding:7px 12px;border-bottom:1px solid var(--brd);background:var(--card);gap:8px;}
+.sr-row:nth-child(even){background:var(--row);}.sr-row:hover{background:#eef4ff;}
+.sr-name{flex:1;font-size:12px;color:var(--txt);}
+.sr-odds{display:flex;gap:4px;}
+
+/* ── PLAYER CARD ── */
+.pcrd{padding:20px;}
+.pcard-top{background:linear-gradient(135deg,var(--g),var(--gd));border-radius:6px;padding:20px;display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+.pcard-av{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-size:20px;font-weight:800;color:var(--g);flex-shrink:0;}
+.pcard-nm{font-family:var(--cond);font-size:26px;font-weight:800;color:#fff;line-height:1;}
+.pcard-meta{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;}
+.pcard-win{margin-left:auto;text-align:right;}
+.pcard-wl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);}
+.pcard-wp{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--gold);}
+.pcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
+.pmkc{border:1px solid var(--brd);border-radius:4px;overflow:hidden;}
+.pmkh{background:var(--row);padding:5px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);}
+.pmkr{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--brd);transition:background .1s;}
+.pmkr:last-child{border-bottom:none;}.pmkr:hover{background:#eef4ff;}
+.pmkr-n{font-size:11px;color:var(--txt);}
+
+/* ── BETSLIP ── */
+.slip{position:fixed;top:52px;right:0;width:300px;height:calc(100vh - 52px);background:var(--white);border-left:1px solid var(--brd2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;z-index:90;box-shadow:-2px 0 16px rgba(0,0,0,.08);}
+.slip.open{transform:translateX(0);}
+.slip-top{background:var(--g);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;color:#fff;flex-shrink:0;}
+.slip-top-t{font-family:var(--cond);font-size:16px;font-weight:800;}
+.slip-x{background:none;border:none;color:rgba(255,255,255,.5);font-size:16px;cursor:pointer;padding:2px;line-height:1;}
+.slip-x:hover{color:#fff;}
+.slip-body{flex:1;overflow-y:auto;padding:10px;}
+.sl-empty{text-align:center;padding:30px 16px;color:var(--txt3);font-size:12px;line-height:1.6;}
+.si{background:var(--row);border:1px solid var(--brd);border-radius:3px;padding:9px 10px;margin-bottom:6px;position:relative;}
+.si-rm{position:absolute;top:7px;right:8px;background:none;border:none;color:#c0c8d8;cursor:pointer;font-size:13px;line-height:1;}
+.si-rm:hover{color:var(--red);}
+.si-mkt{font-size:9px;color:#99a;text-transform:uppercase;letter-spacing:.03em;margin-bottom:1px;}
+.si-sel{font-size:11.5px;font-weight:600;color:var(--txt);margin-bottom:3px;padding-right:16px;line-height:1.3;}
+.si-odds{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--blue);}
+.si-sk{margin-top:6px;display:flex;align-items:center;gap:4px;}
+.si-sk input{flex:1;border:1px solid var(--brd);border-radius:2px;padding:3px 6px;font-size:11px;font-family:var(--mono);outline:none;}
+.si-sk input:focus{border-color:var(--blue);}
+.si-ret{font-size:10px;color:#99a;margin-top:2px;}
+.si-ret span{font-family:var(--mono);font-weight:600;color:var(--grn);}
+.slip-total{background:var(--row);border:1px solid var(--brd);border-radius:3px;padding:9px 10px;margin-bottom:6px;}
+.st-row{display:flex;justify-content:space-between;font-size:11px;color:var(--txt2);margin-bottom:3px;}
+.st-row.b{font-weight:700;color:var(--txt);}
+.place-btn{width:100%;background:var(--grn);color:#fff;border:none;border-radius:3px;padding:10px;font-family:var(--cond);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;}
+.place-btn:hover{background:#1a6a2e;}
+.clear-btn{width:100%;background:none;border:1px solid var(--brd2);border-radius:3px;padding:6px;font-size:10.5px;color:var(--txt3);cursor:pointer;margin-top:5px;}
+.clear-btn:hover{border-color:var(--red);color:var(--red);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">CONCEPT <em>28</em></div>
+  <div class="nav-links">
+    <button class="nl on" onclick="showPg('landing')">Home</button>
+    <button class="nl" onclick="showPg('outrights')">Outrights</button>
+    <button class="nl" onclick="showPg('topfinish')">Top Finish</button>
+    <button class="nl" onclick="showPg('rounds')">Round Leaders</button>
+    <button class="nl" onclick="showPg('score')">Score Mkts</button>
+    <button class="nl" onclick="showPg('bwo')">Without Fav</button>
+    <button class="nl" onclick="showPg('cats')">Categories</button>
+    <button class="nl" onclick="showPg('twoball')">2-Ball R1</button>
+    <button class="nl" onclick="showPg('threeball')">3-Ball R1</button>
+    <button class="nl" onclick="showPg('sixs')">Six Shooter</button>
+    <button class="nl" onclick="showPg('m72h')">72H Match</button>
+    <button class="nl" onclick="showPg('grp72h')">72H Groups</button>
+    <button class="nl" onclick="showPg('matchr1')">Match R1</button>
+    <button class="nl" onclick="showPg('specials')">Specials</button>
+    <button class="nl" onclick="showPg('props')">Props</button>
+    <button class="nl" onclick="showPg('playercard')">Player Card</button>
+    <button class="nl" onclick="showPg('multiples')">Multiples</button>
+  </div>
+  <div class="nav-r">
+    <select class="fmt-sel" id="fmt-sel" onchange="setFmt(this.value)">
+      <option value="dec">Decimal</option>
+      <option value="frac">Fractional</option>
+      <option value="us">American</option>
+    </select>
+    <button class="slip-btn" onclick="toggleSlip()">
+      🎯 Slip <span class="slip-ct" id="slip-ct">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="layout">
+<div class="main" id="main">
+
+<!-- ══ LANDING ══════════════════════════════════════════════ -->
+<div class="pg on" id="pg-landing">
+  <div class="hero">
+    <div class="hero-in">
+      <div class="hero-tag">Concept 28 · Golf Pricing Model</div>
+      <div class="hero-h1">Institutional-grade<br>golf <em>pricing.</em><br>In seconds.</div>
+      <div class="hero-sub">A full tournament pricing suite, model-derived from outright probabilities. Outrights, group markets, props, specials — all built automatically.</div>
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-v">71</div><div class="hs-l">Players Priced</div></div>
+        <div class="hs"><div class="hs-v">55+</div><div class="hs-l">Markets</div></div>
+        <div class="hs"><div class="hs-v">~0s</div><div class="hs-l">Build Time</div></div>
+        <div class="hs"><div class="hs-v">6hrs</div><div class="hs-l">Previously Manual</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="problem-in" style="display:grid;grid-template-columns:1fr 1fr;">
+    <div class="prob-l" style="padding:36px 40px;border-right:1px solid var(--brd);background:#fff;">
+      <div class="prob-tag">The Problem</div>
+      <div class="prob-h">This used to take<br>two traders 6 hours</div>
+      <div class="time-badge">⏱ 6 hours · 2 traders · every tournament</div>
+      <p class="prob-body">Building markets manually from scratch each week — individually pricing every player across every format, checking margins, cross-referencing competitors.</p>
+      <ul class="market-list" style="margin-top:14px;">
+        <li>Outright Win</li>
+        <li>Enhanced Win</li>
+        <li>First Round Leader</li>
+        <li>Top 5 / 10 finish</li>
+        <li>Top Golfer by Category</li>
+        <li>72-Hour Group Betting</li>
+        <li>72-Hour Matches</li>
+        <li>Tournament Specials</li>
+      </ul>
+    </div>
+    <div class="prob-r" style="padding:36px 40px;">
+      <div class="prob-tag w">The Solution</div>
+      <div class="prob-h w">Every market.<br>Instantly.</div>
+      <div class="solution-badge">✓ Automated · Model-derived · Live</div>
+      <p class="prob-body w">Concept 28 generates the complete suite from a single outright probability model. Every market, every player, correct margins — built in under a second.</p>
+      <ul class="market-list w" style="margin-top:14px;">
+        <li>Outright Win + 3 EW terms + Enhanced</li>
+        <li>Top 3 / 5 / 10 / 20 — DH &amp; full payout</li>
+        <li>FRL · RL2 · RL3 (with &amp; without win)</li>
+        <li>Lowest Round R2/R3/R4 · Wire to Wire</li>
+        <li>Betting Without Fav · Top-2</li>
+        <li>Category markets — Nationality, Region, Continent</li>
+        <li>2-Ball · 3-Ball · Six Shooter · 72H Groups</li>
+        <li>72H Matches · 18H Match R1</li>
+        <li>Tournament Specials · Props · Forecasts</li>
+        <li>22-player R1 props — Score / Birdies / Bogeys</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mktgrid">
+    <div class="mg-card" onclick="showPg('outrights')"><div class="mg-ico">🏆</div><div class="mg-t">Outright Win</div><div class="mg-d">Win · Enhanced · 3 EW term sets</div><div class="mg-tag">71 PLAYERS · COLS C–G</div></div>
+    <div class="mg-card" onclick="showPg('topfinish')"><div class="mg-ico">🎯</div><div class="mg-t">Top Finish</div><div class="mg-d">Top 3/5/10/20 — dead heat &amp; full payout</div><div class="mg-tag">8 MARKETS · COLS H–O</div></div>
+    <div class="mg-card" onclick="showPg('rounds')"><div class="mg-ico">🏌️</div><div class="mg-t">Round Leaders</div><div class="mg-d">FRL · RL2 · RL3 + win combos</div><div class="mg-tag">6 MARKETS · COLS P–U</div></div>
+    <div class="mg-card" onclick="showPg('score')"><div class="mg-ico">📉</div><div class="mg-t">Score Markets</div><div class="mg-d">Low Round · Wire to Wire · Final Pair · Cut</div><div class="mg-tag">COLS X–AB + AH–AI</div></div>
+    <div class="mg-card" onclick="showPg('bwo')"><div class="mg-ico">🚫</div><div class="mg-t">Betting Without</div><div class="mg-d">Excl. favourite &amp; top-2</div><div class="mg-tag">COLS V–W</div></div>
+    <div class="mg-card" onclick="showPg('cats')"><div class="mg-ico">🌍</div><div class="mg-t">Category Markets</div><div class="mg-d">Nationality · Region · Continent</div><div class="mg-tag">COLS AE–AG</div></div>
+    <div class="mg-card" onclick="showPg('twoball')"><div class="mg-ico">⚔️</div><div class="mg-t">2-Ball R1</div><div class="mg-d">Win · Draw · DNB · Lead H1/H3/H6 · WM</div><div class="mg-tag">10 MATCHUPS · FULL MARKETS</div></div>
+    <div class="mg-card" onclick="showPg('threeball')"><div class="mg-ico">🎱</div><div class="mg-t">3-Ball R1</div><div class="mg-d">Win · DNB by pair · Double chance</div><div class="mg-tag">5 GROUPS · SIDE MARKETS</div></div>
+    <div class="mg-card" onclick="showPg('sixs')"><div class="mg-ico">🎲</div><div class="mg-t">Six Shooter</div><div class="mg-d">6-man group win — α-model prices</div><div class="mg-tag">4 ACTIVE GROUPS</div></div>
+    <div class="mg-card" onclick="showPg('m72h')"><div class="mg-ico">🥊</div><div class="mg-t">72H Match</div><div class="mg-d">Win · Draw · DNB over 72 holes</div><div class="mg-tag">5 MATCHES</div></div>
+    <div class="mg-card" onclick="showPg('grp72h')"><div class="mg-ico">📋</div><div class="mg-t">72H Groups</div><div class="mg-d">Group winner betting over 72 holes</div><div class="mg-tag">5 GROUPS · α-MODEL</div></div>
+    <div class="mg-card" onclick="showPg('matchr1')"><div class="mg-ico">⛳</div><div class="mg-t">18H Match R1</div><div class="mg-d">Win · Draw · DNB — Round 1 matchplay</div><div class="mg-tag">6 MATCHES</div></div>
+    <div class="mg-card" onclick="showPg('specials')"><div class="mg-ico">⭐</div><div class="mg-t">Tournament Specials</div><div class="mg-d">Nationality · Forecasts · Margin · W2W · Playoff</div><div class="mg-tag">PROPS TAB</div></div>
+    <div class="mg-card" onclick="showPg('props')"><div class="mg-ico">📊</div><div class="mg-t">Player Props</div><div class="mg-d">R1 Score · Birdies · Bogeys O/U · 22 players</div><div class="mg-tag">PLAYER PROPS TAB</div></div>
+    <div class="mg-card" onclick="showPg('playercard')"><div class="mg-ico">👤</div><div class="mg-t">Player Card</div><div class="mg-d">Complete market card — Scottie Scheffler</div><div class="mg-tag">PLAYER TAB</div></div>
+    <div class="mg-card" onclick="showPg('multiples')"><div class="mg-ico">🔗</div><div class="mg-t">Multiples Builder</div><div class="mg-d">Top 3 Double · Top 5 Treble · Top 10 Fivefold</div><div class="mg-tag">SHEET PRICES</div></div>
+  </div>
+</div><!-- /landing -->
+
+<!-- ══ OUTRIGHTS ══ -->
+<div class="pg" id="pg-outrights">
+  <div class="pg-hdr"><div><div class="pg-title">🏆 Outright Win &amp; Each-Way</div><div class="pg-sub">Win · Enhanced Win · EW 6pl/8pl/10pl (1/5) — Cols C–G · 71 players</div></div></div>
+  <div id="outrights-c"></div>
+</div>
+
+<!-- ══ TOP FINISH ══ -->
+<div class="pg" id="pg-topfinish">
+  <div class="pg-hdr"><div><div class="pg-title">🎯 Top Finish Markets</div><div class="pg-sub">Top 3 / 5 / 10 / 20 — Dead heat &amp; full payout — Cols H–O</div></div></div>
+  <div id="topfinish-c"></div>
+</div>
+
+<!-- ══ ROUNDS ══ -->
+<div class="pg" id="pg-rounds">
+  <div class="pg-hdr"><div><div class="pg-title">🏌️ Round Leader Markets</div><div class="pg-sub">FRL · RL2 · RL3 with and without win combo — Cols P–U</div></div></div>
+  <div id="rounds-c"></div>
+</div>
+
+<!-- ══ SCORE ══ -->
+<div class="pg" id="pg-score">
+  <div class="pg-hdr"><div><div class="pg-title">📉 Score Markets</div><div class="pg-sub">Lowest Round · Wire to Wire · Final Pair · Make/Miss Cut</div></div></div>
+  <div id="score-c"></div>
+</div>
+
+<!-- ══ BWO ══ -->
+<div class="pg" id="pg-bwo">
+  <div class="pg-hdr"><div><div class="pg-title">🚫 Betting Without</div><div class="pg-sub">Win market excl. favourite / top-2 — Cols V–W</div></div></div>
+  <div id="bwo-c"></div>
+</div>
+
+<!-- ══ CATS ══ -->
+<div class="pg" id="pg-cats">
+  <div class="pg-hdr"><div><div class="pg-title">🌍 Category Markets</div><div class="pg-sub">Top by Nationality · Region · Continent — Cols AE–AG</div></div></div>
+  <div id="cats-c"></div>
+</div>
+
+<!-- ══ GROUP PAGES ══ -->
+<div class="pg" id="pg-twoball"><div class="pg-hdr"><div><div class="pg-title">⚔️ 2-Ball R1</div><div class="pg-sub">Win · Draw · DNB · Lead markets · Winning Margin — 2Ball_R1 tab</div></div></div><div id="twoball-c"></div></div>
+<div class="pg" id="pg-threeball"><div class="pg-hdr"><div><div class="pg-title">🎱 3-Ball R1</div><div class="pg-sub">Win · DNB by pair · Double Chance — 3Ball_R1 tab</div></div></div><div id="threeball-c"></div></div>
+<div class="pg" id="pg-sixs"><div class="pg-hdr"><div><div class="pg-title">🎲 Six Shooter R1</div><div class="pg-sub">6-man group win — α-model — 6S_R1 tab</div></div></div><div id="sixs-c"></div></div>
+<div class="pg" id="pg-m72h"><div class="pg-hdr"><div><div class="pg-title">🥊 72-Hour Match</div><div class="pg-sub">Win · Draw · DNB — 72H_Mat_R1 tab</div></div></div><div id="m72h-c"></div></div>
+<div class="pg" id="pg-grp72h"><div class="pg-hdr"><div><div class="pg-title">📋 72-Hour Groups</div><div class="pg-sub">Group Win — α-model — 72H_Grp_R1 tab</div></div></div><div id="grp72h-c"></div></div>
+<div class="pg" id="pg-matchr1"><div class="pg-hdr"><div><div class="pg-title">⛳ 18H Match R1</div><div class="pg-sub">Win · Draw · DNB — Match_R1 tab</div></div></div><div id="matchr1-c"></div></div>
+<div class="pg" id="pg-specials"><div class="pg-hdr"><div><div class="pg-title">⭐ Tournament Specials</div><div class="pg-sub">Nationality · Region · Continent · Vs Field · Forecasts · Margin · W2W — props tab</div></div></div><div id="specials-c"></div></div>
+<div class="pg" id="pg-props"><div class="pg-hdr"><div><div class="pg-title">📊 Player Props — R1</div><div class="pg-sub">Expected Score · Birdies · Bogeys O/U — player_props tab · 22 players</div></div></div><div id="props-c"></div></div>
+<div class="pg" id="pg-playercard"><div class="pg-hdr"><div><div class="pg-title">👤 Player Card</div><div class="pg-sub">Full market listing — Scottie Scheffler — Player tab</div></div></div><div id="playercard-c"></div></div>
+<div class="pg" id="pg-multiples"><div class="pg-hdr"><div><div class="pg-title">🔗 Multiples Builder</div><div class="pg-sub">Accumulator price calculator using sheet DH prices</div></div></div><div id="multiples-c"></div></div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- ══ SLIP ══ -->
+<div class="slip" id="slip">
+  <div class="slip-top"><div class="slip-top-t">Bet Slip</div><button class="slip-x" onclick="toggleSlip()">✕</button></div>
+  <div class="slip-body" id="slip-body"><div class="sl-empty">Your slip is empty.<br>Click any price to add.</div></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   REAL DATA — sourced directly from CSVs
+═══════════════════════════════════════════ */
+
+/* CALCULATOR — 71 players */
+const PL=[
+  {id:0,name:"Scottie Scheffler",nat:"United States",flag:"🇺🇸",win:4,enh:4.1,ew_d:3.4,ew_e:3.25,ew_f:2.38,t3dh:2,t3ti:1.8,t5dh:1.44,t5ti:1.25,t10dh:1.13,t10ti:1.01,t20dh:1.02,t20ti:1.01,frl:8,frl_w:18,rl2:6,rl2w:9.5,rl3:5,rl3w:5.75,wo1:null,wo2:null,lr2:10,lr3:10,lr4:10,w2w:18,fp:2.6,tn:3.2,tr:3.25,tc:3.25,cy:1.07,cn:7,reg:"America",cont:"America"},
+  {id:1,name:"Cameron Young",nat:"United States",flag:"🇺🇸",win:12,enh:13,ew_d:10,ew_e:10,ew_f:7,t3dh:4.75,t3ti:4.25,t5dh:2.75,t5ti:2.4,t10dh:1.75,t10ti:1.44,t20dh:1.18,t20ti:1.01,frl:19,frl_w:61,rl2:16,rl2w:31,rl3:13,rl3w:19,wo1:9.5,wo2:null,lr2:24,lr3:19,lr4:19,w2w:91,fp:7,tn:8.5,tr:9,tc:9,cy:1.13,cn:5.5,reg:"America",cont:"America"},
+  {id:2,name:"Collin Morikawa",nat:"United States",flag:"🇺🇸",win:21,enh:22,ew_d:18,ew_e:17,ew_f:12,t3dh:8,t3ti:7,t5dh:4.33,t5ti:3.8,t10dh:2.5,t10ti:2.1,t20dh:1.63,t20ti:1.3,frl:25,frl_w:120,rl2:25,rl2w:61,rl3:21,rl3w:34,wo1:17,wo2:14,lr2:31,lr3:26,lr4:26,w2w:201,fp:11.5,tn:15,tr:15,tc:15,cy:1.17,cn:4.5,reg:"America",cont:"America"},
+  {id:3,name:"Tommy Fleetwood",nat:"England",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",win:26,enh:29,ew_d:22,ew_e:21,ew_f:15,t3dh:10,t3ti:9,t5dh:5,t5ti:4.33,t10dh:2.9,t10ti:2.4,t20dh:1.75,t20ti:1.4,frl:24,frl_w:151,rl2:26,rl2w:81,rl3:25,rl3w:41,wo1:21,wo2:18,lr2:31,lr3:24,lr4:24,w2w:251,fp:14,tn:3.1,tr:3.5,tc:5.25,cy:1.2,cn:4.33,reg:"GB & I",cont:"Europe"},
+  {id:4,name:"Chris Gotterup",nat:"United States",flag:"🇺🇸",win:23,enh:24,ew_d:19,ew_e:19,ew_f:14,t3dh:9,t3ti:8,t5dh:4.75,t5ti:4.1,t10dh:2.75,t10ti:2.3,t20dh:1.8,t20ti:1.44,frl:24,frl_w:126,rl2:26,rl2w:71,rl3:23,rl3w:34,wo1:18,wo2:16,lr2:31,lr3:25,lr4:25,w2w:226,fp:12,tn:16,tr:17,tc:17,cy:1.18,cn:4.5,reg:"America",cont:"America"},
+  {id:5,name:"Patrick Cantlay",nat:"United States",flag:"🇺🇸",win:29,enh:31,ew_d:24,ew_e:24,ew_f:17,t3dh:11,t3ti:9.5,t5dh:5.75,t5ti:5,t10dh:3.25,t10ti:2.75,t20dh:1.95,t20ti:1.55,frl:26,frl_w:176,rl2:29,rl2w:91,rl3:26,rl3w:46,wo1:23,wo2:20,lr2:34,lr3:26,lr4:26,w2w:301,fp:15,tn:19,tr:20,tc:20,cy:1.2,cn:4.1,reg:"America",cont:"America"},
+  {id:6,name:"Sam Burns",nat:"United States",flag:"🇺🇸",win:26,enh:29,ew_d:22,ew_e:21,ew_f:15,t3dh:10,t3ti:9,t5dh:5,t5ti:4.33,t10dh:2.9,t10ti:2.4,t20dh:1.75,t20ti:1.4,frl:24,frl_w:151,rl2:26,rl2w:81,rl3:25,rl3w:41,wo1:21,wo2:18,lr2:31,lr3:24,lr4:24,w2w:251,fp:14,tn:18,tr:18,tc:18,cy:1.2,cn:4.33,reg:"America",cont:"America"},
+  {id:7,name:"Si Woo Kim",nat:"South Korea",flag:"🇰🇷",win:29,enh:31,ew_d:24,ew_e:24,ew_f:17,t3dh:11,t3ti:9.5,t5dh:5.75,t5ti:5,t10dh:3.25,t10ti:2.75,t20dh:1.95,t20ti:1.55,frl:26,frl_w:176,rl2:29,rl2w:91,rl3:26,rl3w:46,wo1:23,wo2:20,lr2:34,lr3:26,lr4:26,w2w:301,fp:15,tn:1.4,tr:2.7,tc:2.7,cy:1.2,cn:4.1,reg:"Asia",cont:"Asia"},
+  {id:8,name:"Min Woo Lee",nat:"Australia",flag:"🇦🇺",win:26,enh:29,ew_d:22,ew_e:21,ew_f:15,t3dh:10,t3ti:9,t5dh:5,t5ti:4.33,t10dh:2.9,t10ti:2.4,t20dh:1.75,t20ti:1.4,frl:24,frl_w:151,rl2:26,rl2w:81,rl3:25,rl3w:41,wo1:21,wo2:18,lr2:31,lr3:24,lr4:24,w2w:251,fp:14,tn:2.38,tr:2.7,tc:2.7,cy:1.2,cn:4.33,reg:"Australasia",cont:"Australasia"},
+  {id:9,name:"Russell Henley",nat:"United States",flag:"🇺🇸",win:29,enh:31,ew_d:24,ew_e:24,ew_f:17,t3dh:11,t3ti:9.5,t5dh:5.75,t5ti:5,t10dh:3.25,t10ti:2.75,t20dh:1.95,t20ti:1.55,frl:26,frl_w:176,rl2:29,rl2w:91,rl3:26,rl3w:46,wo1:23,wo2:20,lr2:34,lr3:26,lr4:26,w2w:301,fp:15,tn:19,tr:20,tc:20,cy:1.2,cn:4.1,reg:"America",cont:"America"},
+  {id:10,name:"Jake Knapp",nat:"United States",flag:"🇺🇸",win:29,enh:31,ew_d:24,ew_e:24,ew_f:17,t3dh:11,t3ti:9.5,t5dh:5.75,t5ti:5,t10dh:3.25,t10ti:2.75,t20dh:1.95,t20ti:1.55,frl:26,frl_w:176,rl2:29,rl2w:91,rl3:26,rl3w:46,wo1:23,wo2:20,lr2:34,lr3:26,lr4:26,w2w:301,fp:15,tn:19,tr:20,tc:20,cy:1.2,cn:4.1,reg:"America",cont:"America"},
+  {id:11,name:"Hideki Matsuyama",nat:"Japan",flag:"🇯🇵",win:34,enh:41,ew_d:29,ew_e:29,ew_f:20,t3dh:12,t3ti:10.5,t5dh:6.25,t5ti:5.5,t10dh:3.25,t10ti:2.75,t20dh:1.95,t20ti:1.55,frl:26,frl_w:226,rl2:34,rl2w:110,rl3:31,rl3w:56,wo1:26,wo2:24,lr2:34,lr3:29,lr4:29,w2w:351,fp:18,tn:1.6,tr:3,tc:3,cy:1.22,cn:4,reg:"Asia",cont:"Asia"},
+  {id:12,name:"Maverick McNealy",nat:"United States",flag:"🇺🇸",win:34,enh:41,ew_d:29,ew_e:29,ew_f:20,t3dh:12,t3ti:10.5,t5dh:6.25,t5ti:5.5,t10dh:3.25,t10ti:2.75,t20dh:1.95,t20ti:1.55,frl:26,frl_w:226,rl2:34,rl2w:110,rl3:31,rl3w:56,wo1:26,wo2:24,lr2:34,lr3:29,lr4:29,w2w:351,fp:18,tn:22,tr:23,tc:23,cy:1.22,cn:4,reg:"America",cont:"America"},
+  {id:13,name:"Viktor Hovland",nat:"Norway",flag:"🇳🇴",win:36,enh:41,ew_d:31,ew_e:29,ew_f:21,t3dh:13,t3ti:11.5,t5dh:6.5,t5ti:5.5,t10dh:3.5,t10ti:2.9,t20dh:2.1,t20ti:1.67,frl:29,frl_w:226,rl2:34,rl2w:120,rl3:34,rl3w:61,wo1:29,wo2:25,lr2:41,lr3:31,lr4:31,w2w:351,fp:19,tn:1.01,tr:2.5,tc:6.5,cy:1.22,cn:3.8,reg:"Scandinavian",cont:"Europe"},
+  {id:14,name:"Justin Rose",nat:"England",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",win:36,enh:41,ew_d:31,ew_e:29,ew_f:21,t3dh:13,t3ti:11.5,t5dh:6.5,t5ti:5.5,t10dh:3.5,t10ti:2.9,t20dh:2.1,t20ti:1.67,frl:29,frl_w:226,rl2:34,rl2w:120,rl3:34,rl3w:61,wo1:29,wo2:25,lr2:41,lr3:31,lr4:31,w2w:351,fp:19,tn:3.75,tr:4.25,tc:6.5,cy:1.22,cn:3.8,reg:"GB & I",cont:"Europe"},
+  {id:15,name:"Adam Scott",nat:"Australia",flag:"🇦🇺",win:34,enh:41,ew_d:29,ew_e:29,ew_f:20,t3dh:12,t3ti:10.5,t5dh:6.25,t5ti:5.5,t10dh:3.25,t10ti:2.75,t20dh:1.95,t20ti:1.55,frl:26,frl_w:226,rl2:34,rl2w:110,rl3:31,rl3w:56,wo1:26,wo2:24,lr2:34,lr3:29,lr4:29,w2w:351,fp:18,tn:2.7,tr:3.2,tc:3.2,cy:1.22,cn:4,reg:"Australasia",cont:"Australasia"},
+  {id:16,name:"Harris English",nat:"United States",flag:"🇺🇸",win:41,enh:46,ew_d:34,ew_e:34,ew_f:24,t3dh:14,t3ti:12,t5dh:6.75,t5ti:5.75,t10dh:3.5,t10ti:2.9,t20dh:1.91,t20ti:1.5,frl:29,frl_w:276,rl2:34,rl2w:141,rl3:34,rl3w:71,wo1:31,wo2:26,lr2:34,lr3:29,lr4:29,w2w:451,fp:21,tn:26,tr:29,tc:29,cy:1.25,cn:3.75,reg:"America",cont:"America"},
+  {id:17,name:"Kurt Kitayama",nat:"United States",flag:"🇺🇸",win:36,enh:41,ew_d:31,ew_e:29,ew_f:21,t3dh:13,t3ti:11.5,t5dh:6.5,t5ti:5.5,t10dh:3.5,t10ti:2.9,t20dh:2.1,t20ti:1.67,frl:29,frl_w:226,rl2:34,rl2w:120,rl3:34,rl3w:61,wo1:29,wo2:25,lr2:41,lr3:31,lr4:31,w2w:351,fp:19,tn:24,tr:25,tc:25,cy:1.22,cn:3.8,reg:"America",cont:"America"},
+  {id:18,name:"Nicolai Hojgaard",nat:"Denmark",flag:"🇩🇰",win:41,enh:46,ew_d:34,ew_e:34,ew_f:24,t3dh:14,t3ti:12,t5dh:6.75,t5ti:5.75,t10dh:3.5,t10ti:2.9,t20dh:1.91,t20ti:1.5,frl:29,frl_w:276,rl2:34,rl2w:141,rl3:34,rl3w:71,wo1:31,wo2:26,lr2:34,lr3:29,lr4:29,w2w:451,fp:21,tn:1.01,tr:2.6,tc:7.5,cy:1.25,cn:3.75,reg:"Scandinavian",cont:"Europe"},
+  {id:19,name:"Jacob Bridgeman",nat:"United States",flag:"🇺🇸",win:41,enh:46,ew_d:34,ew_e:34,ew_f:24,t3dh:14,t3ti:12,t5dh:6.75,t5ti:5.75,t10dh:3.5,t10ti:2.9,t20dh:1.91,t20ti:1.5,frl:29,frl_w:276,rl2:34,rl2w:141,rl3:34,rl3w:71,wo1:31,wo2:26,lr2:34,lr3:29,lr4:29,w2w:451,fp:21,tn:26,tr:29,tc:29,cy:1.25,cn:3.75,reg:"America",cont:"America"},
+  {id:20,name:"Akhshay Bhatia",nat:"United States",flag:"🇺🇸",win:46,enh:51,ew_d:41,ew_e:41,ew_f:26,t3dh:16,t3ti:14,t5dh:7.5,t5ti:6.5,t10dh:4,t10ti:3.4,t20dh:2.15,t20ti:1.7,frl:31,frl_w:301,rl2:41,rl2w:151,rl3:41,rl3w:81,wo1:34,wo2:31,lr2:41,lr3:34,lr4:34,w2w:501,fp:23,tn:29,tr:31,tc:31,cy:1.25,cn:3.6,reg:"America",cont:"America"},
+  {id:21,name:"Rickie Fowler",nat:"United States",flag:"🇺🇸",win:46,enh:51,ew_d:41,ew_e:41,ew_f:26,t3dh:16,t3ti:14,t5dh:7.5,t5ti:6.5,t10dh:4,t10ti:3.4,t20dh:2.15,t20ti:1.7,frl:31,frl_w:301,rl2:41,rl2w:151,rl3:41,rl3w:81,wo1:34,wo2:31,lr2:41,lr3:34,lr4:34,w2w:501,fp:23,tn:29,tr:31,tc:31,cy:1.25,cn:3.6,reg:"America",cont:"America"},
+  {id:22,name:"Gary Woodland",nat:"United States",flag:"🇺🇸",win:51,enh:56,ew_d:41,ew_e:41,ew_f:31,t3dh:18,t3ti:15,t5dh:9,t5ti:8,t10dh:4.33,t10ti:3.6,t20dh:2.7,t20ti:2.15,frl:34,frl_w:351,rl2:46,rl2w:176,rl3:46,rl3w:101,wo1:41,wo2:34,lr2:56,lr3:46,lr4:46,w2w:601,fp:26,tn:34,tr:34,tc:34,cy:1.28,cn:3.2,reg:"America",cont:"America"},
+  {id:23,name:"Sepp Straka",nat:"Austria",flag:"🇦🇹",win:51,enh:56,ew_d:41,ew_e:41,ew_f:31,t3dh:18,t3ti:15,t5dh:9,t5ti:8,t10dh:4.33,t10ti:3.6,t20dh:2.7,t20ti:2.15,frl:34,frl_w:351,rl2:46,rl2w:176,rl3:46,rl3w:101,wo1:41,wo2:34,lr2:56,lr3:46,lr4:46,w2w:601,fp:26,tn:1.01,tr:1.01,tc:8.5,cy:1.28,cn:3.2,reg:"Cont. Euro",cont:"Europe"},
+  {id:24,name:"J.J. Spaun",nat:"United States",flag:"🇺🇸",win:56,enh:61,ew_d:46,ew_e:46,ew_f:34,t3dh:19,t3ti:16,t5dh:9.5,t5ti:8.5,t10dh:4.75,t10ti:4,t20dh:2.8,t20ti:2.2,frl:34,frl_w:401,rl2:46,rl2w:176,rl3:46,rl3w:101,wo1:41,wo2:34,lr2:61,lr3:51,lr4:51,w2w:651,fp:27,tn:41,tr:41,tc:41,cy:1.3,cn:3.1,reg:"America",cont:"America"},
+  {id:25,name:"Jordan Spieth",nat:"United States",flag:"🇺🇸",win:51,enh:56,ew_d:41,ew_e:41,ew_f:31,t3dh:18,t3ti:15,t5dh:9,t5ti:8,t10dh:4.33,t10ti:3.6,t20dh:2.7,t20ti:2.15,frl:34,frl_w:351,rl2:46,rl2w:176,rl3:46,rl3w:101,wo1:41,wo2:34,lr2:56,lr3:46,lr4:46,w2w:601,fp:26,tn:34,tr:34,tc:34,cy:1.28,cn:3.2,reg:"America",cont:"America"},
+  {id:26,name:"Ben Griffin",nat:"United States",flag:"🇺🇸",win:56,enh:61,ew_d:46,ew_e:46,ew_f:34,t3dh:19,t3ti:16,t5dh:9.5,t5ti:8.5,t10dh:4.75,t10ti:4,t20dh:2.8,t20ti:2.2,frl:34,frl_w:401,rl2:46,rl2w:176,rl3:46,rl3w:101,wo1:41,wo2:34,lr2:61,lr3:51,lr4:51,w2w:651,fp:27,tn:41,tr:41,tc:41,cy:1.3,cn:3.1,reg:"America",cont:"America"},
+  {id:27,name:"Shane Lowry",nat:"Ireland",flag:"🇮🇪",win:61,enh:67,ew_d:51,ew_e:51,ew_f:34,t3dh:20,t3ti:17,t5dh:10,t5ti:9,t10dh:4.75,t10ti:4,t20dh:2.9,t20ti:2.3,frl:34,frl_w:451,rl2:51,rl2w:201,rl3:51,rl3w:126,wo1:46,wo2:38,lr2:67,lr3:51,lr4:51,w2w:751,fp:30,tn:1.01,tr:6,tc:9.5,cy:1.3,cn:2.9,reg:"GB & I",cont:"Europe"},
+  {id:28,name:"Keegan Bradley",nat:"United States",flag:"🇺🇸",win:61,enh:67,ew_d:51,ew_e:51,ew_f:34,t3dh:20,t3ti:17,t5dh:10,t5ti:9,t10dh:4.75,t10ti:4,t20dh:2.9,t20ti:2.3,frl:34,frl_w:451,rl2:51,rl2w:201,rl3:51,rl3w:126,wo1:46,wo2:38,lr2:67,lr3:51,lr4:51,w2w:751,fp:30,tn:41,tr:41,tc:41,cy:1.3,cn:2.9,reg:"America",cont:"America"},
+  {id:29,name:"Pierceson Coody",nat:"United States",flag:"🇺🇸",win:67,enh:71,ew_d:56,ew_e:56,ew_f:41,t3dh:22,t3ti:18,t5dh:11,t5ti:10,t10dh:5,t10ti:4.25,t20dh:3,t20ti:2.4,frl:41,frl_w:501,rl2:56,rl2w:251,rl3:56,rl3w:151,wo1:51,wo2:43,lr2:71,lr3:61,lr4:61,w2w:851,fp:33,tn:41,tr:46,tc:46,cy:1.33,cn:2.8,reg:"America",cont:"America"},
+  {id:30,name:"Jason Day",nat:"Australia",flag:"🇦🇺",win:61,enh:67,ew_d:51,ew_e:51,ew_f:34,t3dh:20,t3ti:17,t5dh:10,t5ti:9,t10dh:4.75,t10ti:4,t20dh:2.9,t20ti:2.3,frl:34,frl_w:451,rl2:51,rl2w:201,rl3:51,rl3w:126,wo1:46,wo2:38,lr2:67,lr3:51,lr4:51,w2w:751,fp:30,tn:3.6,tr:4.25,tc:4.25,cy:1.3,cn:2.9,reg:"Australasia",cont:"Australasia"},
+  {id:31,name:"Justin Thomas",nat:"United States",flag:"🇺🇸",win:67,enh:71,ew_d:56,ew_e:56,ew_f:41,t3dh:22,t3ti:18,t5dh:11,t5ti:10,t10dh:5,t10ti:4.25,t20dh:3,t20ti:2.4,frl:41,frl_w:501,rl2:56,rl2w:251,rl3:56,rl3w:151,wo1:51,wo2:43,lr2:71,lr3:61,lr4:61,w2w:851,fp:33,tn:41,tr:46,tc:46,cy:1.33,cn:2.8,reg:"America",cont:"America"},
+  {id:32,name:"Sahith Theegala",nat:"United States",flag:"🇺🇸",win:67,enh:71,ew_d:56,ew_e:56,ew_f:41,t3dh:22,t3ti:18,t5dh:11,t5ti:10,t10dh:5,t10ti:4.25,t20dh:3,t20ti:2.4,frl:41,frl_w:501,rl2:56,rl2w:251,rl3:56,rl3w:151,wo1:51,wo2:43,lr2:71,lr3:61,lr4:61,w2w:851,fp:33,tn:41,tr:46,tc:46,cy:1.33,cn:2.8,reg:"America",cont:"America"},
+  {id:33,name:"Keith Mitchell",nat:"United States",flag:"🇺🇸",win:67,enh:71,ew_d:56,ew_e:56,ew_f:41,t3dh:22,t3ti:18,t5dh:11,t5ti:10,t10dh:5,t10ti:4.25,t20dh:3,t20ti:2.4,frl:41,frl_w:501,rl2:56,rl2w:251,rl3:56,rl3w:151,wo1:51,wo2:43,lr2:71,lr3:61,lr4:61,w2w:851,fp:33,tn:41,tr:46,tc:46,cy:1.33,cn:2.8,reg:"America",cont:"America"},
+  {id:34,name:"Ryan Gerard",nat:"United States",flag:"🇺🇸",win:71,enh:81,ew_d:61,ew_e:56,ew_f:41,t3dh:24,t3ti:20,t5dh:12,t5ti:10.5,t10dh:5.5,t10ti:4.5,t20dh:3.1,t20ti:2.5,frl:46,frl_w:551,rl2:61,rl2w:276,rl3:61,rl3w:176,wo1:56,wo2:46,lr2:76,lr3:61,lr4:61,w2w:901,fp:36,tn:46,tr:46,tc:46,cy:1.33,cn:2.7,reg:"America",cont:"America"},
+  {id:35,name:"Sam Stevens",nat:"United States",flag:"🇺🇸",win:71,enh:81,ew_d:61,ew_e:56,ew_f:41,t3dh:24,t3ti:20,t5dh:12,t5ti:10.5,t10dh:5.5,t10ti:4.5,t20dh:3.1,t20ti:2.5,frl:46,frl_w:551,rl2:61,rl2w:276,rl3:61,rl3w:176,wo1:56,wo2:46,lr2:76,lr3:61,lr4:61,w2w:901,fp:36,tn:46,tr:46,tc:46,cy:1.33,cn:2.7,reg:"America",cont:"America"},
+  {id:36,name:"Ryo Hisatsune",nat:"Japan",flag:"🇯🇵",win:67,enh:71,ew_d:56,ew_e:56,ew_f:41,t3dh:22,t3ti:18,t5dh:11,t5ti:10,t10dh:5,t10ti:4.25,t20dh:3,t20ti:2.4,frl:41,frl_w:501,rl2:56,rl2w:251,rl3:56,rl3w:151,wo1:51,wo2:43,lr2:71,lr3:61,lr4:61,w2w:851,fp:33,tn:2.25,tr:4.25,tc:4.25,cy:1.33,cn:2.8,reg:"Asia",cont:"Asia"},
+  {id:37,name:"Alex Smalley",nat:"United States",flag:"🇺🇸",win:81,enh:91,ew_d:67,ew_e:67,ew_f:46,t3dh:26,t3ti:22,t5dh:12,t5ti:11,t10dh:5.75,t10ti:4.75,t20dh:3.4,t20ti:2.75,frl:46,frl_w:701,rl2:67,rl2w:351,rl3:67,rl3w:201,wo1:61,wo2:51,lr2:91,lr3:71,lr4:71,w2w:1101,fp:41,tn:51,tr:51,tc:51,cy:1.36,cn:2.5,reg:"America",cont:"America"},
+  {id:38,name:"Alex Noren",nat:"Sweden",flag:"🇸🇪",win:76,enh:81,ew_d:61,ew_e:61,ew_f:46,t3dh:25,t3ti:21,t5dh:12,t5ti:10.5,t10dh:5.75,t10ti:4.75,t20dh:3.25,t20ti:2.6,frl:46,frl_w:601,rl2:61,rl2w:301,rl3:56,rl3w:176,wo1:61,wo2:51,lr2:81,lr3:61,lr4:61,w2w:1001,fp:38,tn:1.01,tr:3.5,tc:11,cy:1.36,cn:2.6,reg:"Scandinavian",cont:"Europe"},
+  {id:39,name:"Corey Conners",nat:"Canada",flag:"🇨🇦",win:81,enh:91,ew_d:67,ew_e:67,ew_f:46,t3dh:26,t3ti:22,t5dh:12,t5ti:11,t10dh:5.75,t10ti:4.75,t20dh:3.4,t20ti:2.75,frl:46,frl_w:701,rl2:67,rl2w:351,rl3:67,rl3w:201,wo1:61,wo2:51,lr2:91,lr3:71,lr4:71,w2w:1101,fp:41,tn:3.4,tr:51,tc:51,cy:1.36,cn:2.5,reg:"America",cont:"America"},
+  {id:40,name:"Harry Hall",nat:"England",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",win:81,enh:91,ew_d:67,ew_e:67,ew_f:46,t3dh:26,t3ti:22,t5dh:12,t5ti:11,t10dh:5.75,t10ti:4.75,t20dh:3.4,t20ti:2.75,frl:46,frl_w:701,rl2:67,rl2w:351,rl3:67,rl3w:201,wo1:61,wo2:51,lr2:91,lr3:71,lr4:71,w2w:1101,fp:41,tn:6.25,tr:7,tc:11.5,cy:1.36,cn:2.5,reg:"GB & I",cont:"Europe"},
+  {id:41,name:"Jordan Smith",nat:"England",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",win:81,enh:91,ew_d:67,ew_e:67,ew_f:46,t3dh:26,t3ti:22,t5dh:12,t5ti:11,t10dh:5.75,t10ti:4.75,t20dh:3.4,t20ti:2.75,frl:46,frl_w:701,rl2:67,rl2w:351,rl3:67,rl3w:201,wo1:61,wo2:51,lr2:91,lr3:71,lr4:71,w2w:1101,fp:41,tn:6.25,tr:7,tc:11.5,cy:1.36,cn:2.5,reg:"GB & I",cont:"Europe"},
+  {id:42,name:"Sudarshan Yellamaraju",nat:"Canada",flag:"🇨🇦",win:81,enh:91,ew_d:67,ew_e:67,ew_f:46,t3dh:26,t3ti:22,t5dh:12,t5ti:11,t10dh:5.75,t10ti:4.75,t20dh:3.4,t20ti:2.75,frl:46,frl_w:701,rl2:67,rl2w:351,rl3:67,rl3w:201,wo1:61,wo2:51,lr2:91,lr3:71,lr4:71,w2w:1101,fp:41,tn:3.4,tr:51,tc:51,cy:1.36,cn:2.5,reg:"America",cont:"America"},
+  {id:43,name:"Daniel Berger",nat:"United States",flag:"🇺🇸",win:81,enh:91,ew_d:67,ew_e:67,ew_f:46,t3dh:26,t3ti:22,t5dh:12,t5ti:11,t10dh:5.75,t10ti:4.75,t20dh:3.4,t20ti:2.75,frl:46,frl_w:701,rl2:67,rl2w:351,rl3:67,rl3w:201,wo1:61,wo2:51,lr2:91,lr3:71,lr4:71,w2w:1101,fp:41,tn:51,tr:51,tc:51,cy:1.36,cn:2.5,reg:"America",cont:"America"},
+  {id:44,name:"Ricky Castillo",nat:"United States",flag:"🇺🇸",win:91,enh:101,ew_d:81,ew_e:71,ew_f:56,t3dh:29,t3ti:24,t5dh:13,t5ti:12,t10dh:6.5,t10ti:5.5,t20dh:3.8,t20ti:3,frl:56,frl_w:851,rl2:76,rl2w:401,rl3:71,rl3w:226,wo1:71,wo2:61,lr2:101,lr3:81,lr4:81,w2w:1251,fp:46,tn:56,tr:61,tc:61,cy:1.4,cn:2.3,reg:"America",cont:"America"},
+  {id:45,name:"Matt McCarty",nat:"United States",flag:"🇺🇸",win:91,enh:101,ew_d:81,ew_e:71,ew_f:56,t3dh:29,t3ti:24,t5dh:13,t5ti:12,t10dh:6.5,t10ti:5.5,t20dh:3.8,t20ti:3,frl:56,frl_w:851,rl2:76,rl2w:401,rl3:71,rl3w:226,wo1:71,wo2:61,lr2:101,lr3:81,lr4:81,w2w:1251,fp:46,tn:56,tr:61,tc:61,cy:1.4,cn:2.3,reg:"America",cont:"America"},
+  {id:46,name:"Ryan Fox",nat:"New Zealand",flag:"🇳🇿",win:91,enh:101,ew_d:81,ew_e:71,ew_f:56,t3dh:29,t3ti:24,t5dh:13,t5ti:12,t10dh:6.5,t10ti:5.5,t20dh:3.8,t20ti:3,frl:56,frl_w:851,rl2:76,rl2w:401,rl3:71,rl3w:226,wo1:71,wo2:61,lr2:101,lr3:81,lr4:81,w2w:1251,fp:46,tn:1.01,tr:5.25,tc:5.25,cy:1.4,cn:2.3,reg:"Australasia",cont:"Australasia"},
+  {id:47,name:"Aldrich Potgieter",nat:"South Africa",flag:"🇿🇦",win:101,enh:111,ew_d:91,ew_e:81,ew_f:61,t3dh:31,t3ti:26,t5dh:14,t5ti:12.5,t10dh:6.75,t10ti:5.75,t20dh:4,t20ti:3.2,frl:67,frl_w:1001,rl2:91,rl2w:451,rl3:91,rl3w:276,wo1:81,wo2:71,lr2:110,lr3:91,lr4:91,w2w:null,fp:51,tn:1.01,tr:1.01,tc:1.01,cy:null,cn:null,reg:"Africa",cont:"Africa"},
+  {id:48,name:"Taylor Pendrith",nat:"Canada",flag:"🇨🇦",win:111,enh:121,ew_d:101,ew_e:91,ew_f:71,t3dh:34,t3ti:29,t5dh:16,t5ti:14,t10dh:7.5,t10ti:6.25,t20dh:4.5,t20ti:3.5,frl:71,frl_w:1101,rl2:101,rl2w:501,rl3:101,rl3w:301,wo1:null,wo2:null,lr2:120,lr3:101,lr4:101,w2w:null,fp:56,tn:4,tr:71,tc:71,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:49,name:"Andrew Novak",nat:"United States",flag:"🇺🇸",win:111,enh:121,ew_d:101,ew_e:91,ew_f:71,t3dh:34,t3ti:29,t5dh:16,t5ti:14,t10dh:7.5,t10ti:6.25,t20dh:4.5,t20ti:3.5,frl:71,frl_w:1101,rl2:101,rl2w:501,rl3:101,rl3w:301,wo1:null,wo2:null,lr2:120,lr3:101,lr4:101,w2w:null,fp:56,tn:67,tr:71,tc:71,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:50,name:"Nick Taylor",nat:"Canada",flag:"🇨🇦",win:111,enh:121,ew_d:101,ew_e:91,ew_f:71,t3dh:34,t3ti:29,t5dh:16,t5ti:14,t10dh:7.5,t10ti:6.25,t20dh:4.5,t20ti:3.5,frl:71,frl_w:1101,rl2:101,rl2w:501,rl3:101,rl3w:301,wo1:null,wo2:null,lr2:120,lr3:101,lr4:101,w2w:null,fp:56,tn:4,tr:71,tc:71,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:51,name:"Max Homa",nat:"United States",flag:"🇺🇸",win:126,enh:141,ew_d:111,ew_e:101,ew_f:81,t3dh:38,t3ti:31,t5dh:18,t5ti:16,t10dh:9,t10ti:7.5,t20dh:5.25,t20ti:4.25,frl:81,frl_w:1251,rl2:110,rl2w:601,rl3:110,rl3w:351,wo1:null,wo2:null,lr2:141,lr3:110,lr4:110,w2w:null,fp:61,tn:81,tr:81,tc:81,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:52,name:"Matt Wallace",nat:"England",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",win:141,enh:151,ew_d:121,ew_e:111,ew_f:91,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:91,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:8.5,tr:10,tc:17,cy:null,cn:null,reg:"GB & I",cont:"Europe"},
+  {id:53,name:"Bud Cauley",nat:"United States",flag:"🇺🇸",win:126,enh:141,ew_d:111,ew_e:101,ew_f:81,t3dh:38,t3ti:31,t5dh:18,t5ti:16,t10dh:9,t10ti:7.5,t20dh:5.25,t20ti:4.25,frl:81,frl_w:1251,rl2:110,rl2w:601,rl3:110,rl3w:351,wo1:null,wo2:null,lr2:141,lr3:110,lr4:110,w2w:null,fp:61,tn:81,tr:81,tc:81,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:54,name:"J.T. Poston",nat:"United States",flag:"🇺🇸",win:141,enh:151,ew_d:121,ew_e:111,ew_f:91,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:91,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:81,tr:91,tc:91,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:55,name:"Sungjae Im",nat:"South Korea",flag:"🇰🇷",win:126,enh:141,ew_d:111,ew_e:101,ew_f:81,t3dh:38,t3ti:31,t5dh:18,t5ti:16,t10dh:9,t10ti:7.5,t20dh:5.25,t20ti:4.25,frl:81,frl_w:1251,rl2:110,rl2w:601,rl3:110,rl3w:351,wo1:null,wo2:null,lr2:141,lr3:110,lr4:110,w2w:null,fp:61,tn:2.88,tr:6,tc:6,cy:null,cn:null,reg:"Asia",cont:"Asia"},
+  {id:56,name:"Michael Kim",nat:"United States",flag:"🇺🇸",win:151,enh:176,ew_d:131,ew_e:121,ew_f:101,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:101,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:91,tr:91,tc:91,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:57,name:"Brian Harman",nat:"United States",flag:"🇺🇸",win:141,enh:151,ew_d:121,ew_e:111,ew_f:91,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:91,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:81,tr:91,tc:91,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:58,name:"Alex Fitzpatrick",nat:"England",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",win:151,enh:176,ew_d:131,ew_e:121,ew_f:101,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:101,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:9,tr:10.5,tc:18,cy:null,cn:null,reg:"GB & I",cont:"Europe"},
+  {id:59,name:"Max Greyserman",nat:"United States",flag:"🇺🇸",win:176,enh:201,ew_d:151,ew_e:141,ew_f:110,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:110,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:101,tr:110,tc:110,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:60,name:"Patrick Rodgers",nat:"United States",flag:"🇺🇸",win:151,enh:176,ew_d:131,ew_e:121,ew_f:101,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:101,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:91,tr:91,tc:91,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:61,name:"Denny McCarthy",nat:"United States",flag:"🇺🇸",win:176,enh:201,ew_d:151,ew_e:141,ew_f:110,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:110,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:101,tr:110,tc:110,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:62,name:"Austin Smotherman",nat:"United States",flag:"🇺🇸",win:226,enh:251,ew_d:201,ew_e:176,ew_f:141,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:141,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:126,tr:141,tc:141,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:63,name:"Nico Echavarria",nat:"Colombia",flag:"🇨🇴",win:301,enh:351,ew_d:251,ew_e:226,ew_f:176,t3dh:null,t3ti:null,t5dh:null,t5ti:null,t10dh:null,t10ti:null,t20dh:null,t20ti:null,frl:176,frl_w:null,rl2:null,rl2w:null,rl3:null,rl3w:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:1.01,tr:1.8,tc:1.8,cy:null,cn:null,reg:"South America",cont:"South America"},
+  {id:64,name:"Chandler Blanchet",nat:"United States",flag:"🇺🇸",win:351,enh:401,t3dh:null,t5dh:null,t10dh:null,t20dh:null,frl:201,rl2:null,rl3:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:201,tr:201,tc:201,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:65,name:"Andrew Putnam",nat:"United States",flag:"🇺🇸",win:351,enh:401,t3dh:null,t5dh:null,t10dh:null,t20dh:null,frl:201,rl2:null,rl3:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:201,tr:201,tc:201,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:66,name:"Jhonattan Vegas",nat:"Venezuela",flag:"🇻🇪",win:351,enh:401,t3dh:null,t5dh:null,t10dh:null,t20dh:null,frl:201,rl2:null,rl3:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:1.01,tr:1.95,tc:1.95,cy:null,cn:null,reg:"South America",cont:"South America"},
+  {id:67,name:"David Lipsky",nat:"United States",flag:"🇺🇸",win:501,enh:601,t3dh:null,t5dh:null,t10dh:null,t20dh:null,frl:251,rl2:null,rl3:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:251,tr:276,tc:276,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:68,name:"Joel Dahmen",nat:"United States",flag:"🇺🇸",win:451,enh:501,t3dh:null,t5dh:null,t10dh:null,t20dh:null,frl:251,rl2:null,rl3:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:251,tr:251,tc:251,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:69,name:"Lucas Glover",nat:"United States",flag:"🇺🇸",win:501,enh:601,t3dh:null,t5dh:null,t10dh:null,t20dh:null,frl:251,rl2:null,rl3:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:251,tr:276,tc:276,cy:null,cn:null,reg:"America",cont:"America"},
+  {id:70,name:"Tom Hoge",nat:"United States",flag:"🇺🇸",win:601,enh:701,t3dh:null,t5dh:null,t10dh:null,t20dh:null,frl:301,rl2:null,rl3:null,wo1:null,wo2:null,lr2:null,lr3:null,lr4:null,w2w:null,fp:null,tn:301,tr:351,tc:351,cy:null,cn:null,reg:"America",cont:"America"}
+];
+
+/* 2BALL R1 — from 2Ball_R1.csv */
+const TB2=[
+  {p1:"Scottie Scheffler",p2:"Cameron Young",win1:1.75,win2:2.4,tie:8.5,dnb1:1.6,dnb2:2.2,lead1_1:1.44,lead1_2:2.5,h1_1:2.7,h1_2:3.4,h3_1:2.3,h3_2:2.8,h6_1:1.86,h6_2:2.7,h9_1:1.67,h9_2:2.9,wm1_1:7.5,wm2_1:8,wm3_1:9.5,wm4p_1:4.1,wm1_2:8.5,wm2_2:10,wm3_2:13,wm4p_2:7.5},
+  {p1:"Matt Wallace",p2:"Patrick Rodgers",win1:2.0,win2:2.05,tie:8.5,dnb1:1.83,dnb2:1.86},
+  {p1:"Jhonattan Vegas",p2:"Bud Cauley",win1:2.38,win2:1.8,tie:8.5,dnb1:2.15,dnb2:1.63},
+  {p1:"Nico Echavarria",p2:"Alex Fitzpatrick",win1:1.87,win2:2.15,tie:8.5,dnb1:1.71,dnb2:1.95},
+  {p1:"Taylor Pendrith",p2:"Alex Smalley",win1:2.3,win2:1.75,tie:8.5,dnb1:2.05,dnb2:1.6},
+  {p1:"Andrew Novak",p2:"Aldrich Potgieter",win1:2.1,win2:1.95,tie:8.5,dnb1:1.9,dnb2:1.77},
+  {p1:"Max Greyserman",p2:"Denny McCarthy",win1:2.0,win2:2.0,tie:8.5,dnb1:1.83,dnb2:1.83},
+  {p1:"Chandler Blanchet",p2:"Andrew Putnam",win1:2.0,win2:2.0,tie:8.5,dnb1:1.83,dnb2:1.83},
+  {p1:"Joel Dahmen",p2:"Lucas Glover",win1:2.0,win2:2.05,tie:8.5,dnb1:1.83,dnb2:1.86},
+  {p1:"Ryan Fox",p2:"Tom Hoge",win1:1.91,win2:2.15,tie:8.5,dnb1:1.73,dnb2:1.95},
+];
+
+/* 3BALL R1 — from 3Ball_R1.csv */
+const TB3=[
+  {grp:1,players:[{name:"Bud Cauley",out:126,win:2.88},{name:"Alex Smalley",out:81,win:2.5},{name:"Andrew Novak",out:111,win:2.75}],dnb:[[2.0,1.91],[1.75,null],[null,1.95]],dc:[[1.36,1.44],[1.36,null],[null,1.36]]},
+  {grp:2,players:[{name:"Tommy Fleetwood",out:26,win:2.6},{name:"Viktor Hovland",out:36,win:2.88},{name:"Si Woo Kim",out:29,win:2.7}],dnb:[[1.75,1.71],[1.71,null],[null,1.83]],dc:[[1.33,1.36],[1.33,null],[null,1.36]]},
+  {grp:3,players:[{name:"Russell Henley",out:29,win:2.7},{name:"Jacob Bridgeman",out:41,win:2.88},{name:"Harris English",out:41,win:2.88}],dnb:[[1.87,1.87],[1.75,null],[null,1.83]],dc:[[1.33,1.33],[1.33,null],[null,1.36]]},
+  {grp:4,players:[{name:"Jason Day",out:61,win:2.8},{name:"Justin Rose",out:36,win:2.63},{name:"Adam Scott",out:34,win:2.63}],dnb:[[2.0,2.05],[1.75,null],[null,1.75]],dc:[[1.33,1.33],[1.33,null],[null,1.36]]},
+  {grp:5,players:[{name:"Sepp Straka",out:51,win:2.75},{name:"Keegan Bradley",out:61,win:2.88},{name:"Gary Woodland",out:51,win:2.75}],dnb:[[1.91,1.83],[1.75,null],[null,1.83]],dc:[[1.33,1.36],[1.33,null],[null,1.36]]},
+];
+
+/* 6S R1 — from 6S_R1.csv */
+const TS6=[
+  {grp:"1",players:[{name:"Alex Fitzpatrick",out:151,win:8},{name:"Andrew Novak",out:111,win:7},{name:"Akhshay Bhatia",out:46,win:5.25},{name:"Cameron Young",out:12,win:3.4},{name:"Hideki Matsuyama",out:34,win:4.75},{name:"Jacob Bridgeman",out:41,win:5.25}]},
+  {grp:"2",players:[{name:"Adam Scott",out:34,win:4.25},{name:"Akhshay Bhatia",out:46,win:4.75},{name:"Austin Smotherman",out:226,win:8},{name:"Ben Griffin",out:56,win:5},{name:"Daniel Berger",out:81,win:5.75},{name:"J.J. Spaun",out:56,win:5}]},
+  {grp:"3",players:[{name:"Russell Henley",out:29,win:4.5},{name:"Keegan Bradley",out:61,win:5.75},{name:"J.T. Poston",out:141,win:8},{name:"Maverick McNealy",out:34,win:4.75},{name:"Patrick Cantlay",out:29,win:4.5},{name:"Viktor Hovland",out:36,win:5}]},
+  {grp:"4",players:[{name:"Tommy Fleetwood",out:26,win:5.5},{name:"Si Woo Kim",out:29,win:5.75},{name:"Shane Lowry",out:61,win:7.5},{name:"Sepp Straka",out:51,win:6.75},{name:"Scottie Scheffler",out:4,win:2.88},{name:"Harris English",out:41,win:6.25}]},
+];
+
+/* 72H GRP — from 72H_Grp_R1.csv */
+const TG72=[
+  {grp:"Grp A",players:[{name:"Scottie Scheffler",win:2.05},{name:"Cameron Young",win:4.5},{name:"Collin Morikawa",win:6.5},{name:"Tommy Fleetwood",win:7.5},{name:"Chris Gotterup",win:7}]},
+  {grp:"Grp B",players:[{name:"Patrick Cantlay",win:4.5},{name:"Sam Burns",win:4.25},{name:"Si Woo Kim",win:4.5},{name:"Min Woo Lee",win:4.25},{name:"Russell Henley",win:4.5}]},
+  {grp:"Grp C",players:[{name:"Jake Knapp",win:4},{name:"Hideki Matsuyama",win:4.5},{name:"Maverick McNealy",win:4.5},{name:"Viktor Hovland",win:4.5},{name:"Justin Rose",win:4.5}]},
+  {grp:"Grp D",players:[{name:"Adam Scott",win:4},{name:"Harris English",win:4.5},{name:"Kurt Kitayama",win:4.25},{name:"Nicolai Hojgaard",win:4.5},{name:"Jacob Bridgeman",win:4.5}]},
+  {grp:"Grp E",players:[{name:"Akhshay Bhatia",win:4.1},{name:"Rickie Fowler",win:4.1},{name:"Gary Woodland",win:4.5},{name:"Sepp Straka",win:4.5},{name:"J.J. Spaun",win:4.75}]},
+];
+
+/* 72H MATCH — from 72H_Mat_R1.csv */
+const TM72=[
+  {p1:"Scottie Scheffler",p2:"Cameron Young",win1:1.5,win2:2.75,tie:17,dnb1:1.36,dnb2:2.9},
+  {p1:"Collin Morikawa",p2:"Tommy Fleetwood",win1:1.83,win2:2.05,tie:17,dnb1:1.73,dnb2:2},
+  {p1:"Chris Gotterup",p2:"Patrick Cantlay",win1:1.8,win2:2.05,tie:17,dnb1:1.7,dnb2:2},
+  {p1:"Sam Burns",p2:"Si Woo Kim",win1:1.95,win2:2.0,tie:17,dnb1:1.83,dnb2:1.91},
+  {p1:"Min Woo Lee",p2:"Russell Henley",win1:1.95,win2:2.0,tie:17,dnb1:1.83,dnb2:1.91},
+];
+
+/* MATCH R1 — from Match_R1.csv */
+const TMR1=[
+  {p1:"Scottie Scheffler",p2:"Cameron Young",win1:1.75,win2:2.4,tie:8.5,dnb1:1.6,dnb2:2.2},
+  {p1:"Alex Noren",p2:"Shane Lowry",win1:2.1,win2:2.0,tie:8.5,dnb1:1.91,dnb2:1.8},
+  {p1:"Viktor Hovland",p2:"Sepp Straka",win1:1.95,win2:2.15,tie:8.5,dnb1:1.75,dnb2:1.95},
+  {p1:"Hideki Matsuyama",p2:"Adam Scott",win1:1.95,win2:2.0,tie:8.5,dnb1:1.77,dnb2:1.83},
+  {p1:"Tommy Fleetwood",p2:"Justin Rose",win1:1.95,win2:2.0,tie:8.5,dnb1:1.77,dnb2:1.83},
+  {p1:"Jacob Bridgeman",p2:"Harris English",win1:2.0,win2:2.0,tie:8.5,dnb1:1.83,dnb2:1.83},
+];
+
+/* PROPS (nationality/region/continent/forecasts) — from props.csv */
+const PNATION=[{sel:"United States",price:1.306},{sel:"England",price:12.78},{sel:"Australia",price:15.87},{sel:"Japan",price:30.163},{sel:"Canada",price:31.313},{sel:"South Korea",price:31.527},{sel:"Norway",price:48.145},{sel:"Denmark",price:54.831},{sel:"Austria",price:68.205},{sel:"Ireland",price:81.579},{sel:"Sweden",price:101.639},{sel:"New Zealand",price:121.699},{sel:"South Africa",price:135.073},{sel:"Colombia",price:402.543},{sel:"Venezuela",price:469.411}];
+const PREGION=[{sel:"America",price:1.25},{sel:"GB & I",price:11.05},{sel:"Australasia",price:14.04},{sel:"Asia",price:15.42},{sel:"Scandinavian",price:20.47},{sel:"continental European",price:68.21},{sel:"Africa",price:135.07},{sel:"South America",price:216.71}];
+const PCONT=[{sel:"America",price:1.25},{sel:"Europe",price:6.49},{sel:"Australasia",price:14.04},{sel:"Asia",price:15.42},{sel:"Africa",price:135.07},{sel:"South America",price:216.71}];
+const PVSFIELD=[{sel:"Scottie Scheffler",fav:4.1,field:1.24},{sel:"Scheffler + C. Young",fav:2.91,field:1.38},{sel:"Scheffler + Young + Morikawa",fav:2.55,field:1.47},{sel:"Big 4 (top 4)",fav:2.33,field:1.56}];
+const PFORECAST=[{sel:"Scheffler / Young",sfc:37,rfc:23},{sel:"Scheffler / Morikawa",sfc:65,rfc:39},{sel:"Scheffler / Fleetwood",sfc:80,rfc:49},{sel:"Scheffler / Gotterup",sfc:71,rfc:43},{sel:"Scheffler / Cantlay",sfc:89,rfc:54},{sel:"Scheffler / Sam Burns",sfc:80,rfc:49},{sel:"Young / Morikawa",sfc:null,rfc:null},{sel:"Young / Fleetwood",sfc:null,rfc:null}];
+const PMARGIN=[{sel:"Playoff",price:3.5},{sel:"Win by exactly 1",price:6.7},{sel:"Win by exactly 2",price:4.35},{sel:"Win by exactly 3",price:6.2},{sel:"Win by 4 or more",price:3.1}];
+const PPLAYOFF=[{sel:"No playoff",price:1.2},{sel:"Playoff (yes)",price:3.74},{sel:"Exactly 2-man playoff",price:4.45},{sel:"Exactly 3-man playoff",price:23.8},{sel:"4 or more playoff",price:71.45}];
+const PW2W=[{sel:"Wire to Wire — Yes",price:5.0},{sel:"Wire to Wire — No",price:1.1}];
+const PFINAL=[{sel:"Winner from final pair",price:1.55},{sel:"Winner NOT from final pair",price:2.4}];
+
+/* PLAYER PROPS — from player_props.csv */
+const PPR=[
+  {name:"Scottie Scheffler",sl:70.5,su:2.73,so:1.58,bl:4.5,bu:2.3,bo:1.77,gl:2.5,gu:2.11,go:1.9},
+  {name:"Cameron Young",sl:72.5,su:2.72,so:1.58,bl:4.5,bu:2.73,bo:1.58,gl:4.5,gu:3.25,go:1.44},
+  {name:"Collin Morikawa",sl:71.5,su:2.32,so:1.76,bl:4.5,bu:2.8,bo:1.55,gl:3.5,gu:2.17,go:1.86},
+  {name:"Tommy Fleetwood",sl:71.5,su:2.57,so:1.64,bl:4.5,bu:2.91,bo:1.52,gl:3.5,gu:2.56,go:1.64},
+  {name:"Chris Gotterup",sl:72.5,su:2.64,so:1.61,bl:4.5,bu:2.9,bo:1.53,gl:3.5,gu:2.31,go:1.76},
+  {name:"Patrick Cantlay",sl:71.5,su:2.27,so:1.79,bl:4.5,bu:2.69,bo:1.59,gl:3.5,gu:2.48,go:1.67},
+  {name:"Sam Burns",sl:71.5,su:2.14,so:1.88,bl:4.5,bu:3.0,bo:1.5,gl:3.5,gu:2.12,go:1.89},
+  {name:"Si Woo Kim",sl:71.5,su:2.16,so:1.86,bl:4.5,bu:2.95,bo:1.51,gl:3.5,gu:2.34,go:1.74},
+  {name:"Min Woo Lee",sl:72.5,su:2.64,so:1.61,bl:3.5,bu:2.03,bo:1.97,gl:4.5,gu:3.37,go:1.42},
+  {name:"Russell Henley",sl:71.5,su:2.29,so:1.77,bl:4.5,bu:2.86,bo:1.54,gl:3.5,gu:2.57,go:1.64},
+  {name:"Jake Knapp",sl:71.5,su:2.02,so:1.98,bl:4.5,bu:2.6,bo:1.62,gl:3.5,gu:2.16,go:1.86},
+  {name:"Hideki Matsuyama",sl:71.5,su:2.32,so:1.76,bl:4.5,bu:2.77,bo:1.56,gl:3.5,gu:2.38,go:1.72},
+  {name:"Maverick McNealy",sl:71.5,su:2.45,so:1.69,bl:4.5,bu:2.87,bo:1.53,gl:3.5,gu:2.51,go:1.66},
+  {name:"Viktor Hovland",sl:71.5,su:2.5,so:1.67,bl:4.5,bu:2.85,bo:1.54,gl:3.5,gu:2.47,go:1.68},
+  {name:"Justin Rose",sl:72,su:2.45,so:1.69,bl:4.5,bu:2.8,bo:1.55,gl:3.5,gu:2.42,go:1.70},
+  {name:"Adam Scott",sl:72,su:2.5,so:1.67,bl:4.5,bu:2.85,bo:1.54,gl:3.5,gu:2.5,go:1.67},
+  {name:"Harris English",sl:72,su:2.43,so:1.71,bl:4.5,bu:2.91,bo:1.52,gl:3.5,gu:2.45,go:1.69},
+  {name:"Kurt Kitayama",sl:71.5,su:2.38,so:1.73,bl:4.5,bu:2.82,bo:1.55,gl:3.5,gu:2.4,go:1.71},
+  {name:"Nicolai Hojgaard",sl:72,su:2.43,so:1.71,bl:4.5,bu:2.91,bo:1.52,gl:3.5,gu:2.43,go:1.71},
+  {name:"Jacob Bridgeman",sl:72,su:2.43,so:1.71,bl:4.5,bu:2.9,bo:1.53,gl:3.5,gu:2.44,go:1.70},
+  {name:"Akhshay Bhatia",sl:72,su:2.51,so:1.66,bl:4.5,bu:2.93,bo:1.51,gl:3.5,gu:2.52,go:1.66},
+  {name:"Rickie Fowler",sl:72,su:2.51,so:1.66,bl:4.5,bu:2.93,bo:1.51,gl:3.5,gu:2.52,go:1.66},
+];
+
+/* ═══════════════════════════════════════════
+   ENGINE
+═══════════════════════════════════════════ */
+let FMT='dec';
+function setFmt(f){FMT=f;buildAll();}
+function d(v){
+  if(v===null||v===undefined)return'—';
+  if(FMT==='dec')return(v>=10?v.toFixed(0):v.toFixed(2));
+  if(FMT==='frac'){
+    const n=v-1,FR=[[1,100],[1,20],[1,10],[1,8],[1,6],[1,5],[2,9],[1,4],[2,7],[3,10],[1,3],[4,11],[2,5],[4,9],[1,2],[8,15],[4,7],[8,11],[4,5],[5,6],[10,11],[1,1],[11,10],[6,5],[5,4],[2,1],[9,4],[5,2],[3,1],[7,2],[4,1],[9,2],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[12,1],[16,1],[20,1],[25,1],[33,1],[50,1],[66,1],[100,1],[150,1],[200,1],[300,1],[500,1],[750,1],[1000,1]];
+    let b=null,bd=Infinity;
+    for(let[a,c]of FR){const x=Math.abs(a/c-n);if(x<bd){bd=x;b=[a,c];}}
+    return b?b[0]+'/'+b[1]:n.toFixed(0)+'/1';
+  }
+  if(FMT==='us')return v>=2?'+'+Math.round((v-1)*100):'-'+Math.round(100/(v-1));
+  return v.toFixed(2);
+}
+
+/* BET SLIP */
+let SLIP={},SORD=[];
+function tog(id,mkt,sel,odds){
+  if(SLIP[id]){delete SLIP[id];SORD=SORD.filter(x=>x!==id);document.querySelectorAll('[data-sid="'+id+'"]').forEach(e=>e.classList.remove('sel'));}
+  else{SLIP[id]={mkt,sel,odds:+odds};SORD.push(id);document.querySelectorAll('[data-sid="'+id+'"]').forEach(e=>e.classList.add('sel'));}
+  upSlip();
+}
+function rmSel(i){if(i>=SORD.length)return;const id=SORD[i];delete SLIP[id];SORD.splice(i,1);document.querySelectorAll('[data-sid="'+id+'"]').forEach(e=>e.classList.remove('sel'));upSlip();}
+function clearSlip(){Object.keys(SLIP).forEach(id=>{delete SLIP[id];document.querySelectorAll('[data-sid="'+id+'"]').forEach(e=>e.classList.remove('sel'));});SORD=[];upSlip();}
+function upSlip(){
+  document.getElementById('slip-ct').textContent=SORD.length;
+  const sb=document.getElementById('slip-body');
+  if(!SORD.length){sb.innerHTML='<div class="sl-empty">Your slip is empty.<br>Click any price to add a selection.</div>';return;}
+  let h='',combo=1;
+  SORD.forEach((id,i)=>{
+    const s=SLIP[id];combo*=s.odds;
+    h+=`<div class="si"><button class="si-rm" onclick="rmSel(${i})">✕</button><div class="si-mkt">${s.mkt}</div><div class="si-sel">${s.sel}</div><div class="si-odds">${d(s.odds)}</div><div class="si-sk"><span style="font-size:11px;color:#99a;">£</span><input type="number" placeholder="Stake" min="0" step="5" id="sk_${id}" oninput="calcRet('${id}',${s.odds})"></div><div class="si-ret">Returns: <span id="r_${id}">–</span></div></div>`;
+  });
+  if(SORD.length>1){const r=Math.round(combo*100)/100;h+=`<div class="slip-total"><div class="st-row"><span>Combined odds</span><span>${d(r)}</span></div><div class="st-row b"><span>Type</span><span>Accumulator (${SORD.length})</span></div></div>`;}
+  h+=`<button class="place-btn">Place Bet</button><button class="clear-btn" onclick="clearSlip()">Clear Slip</button>`;
+  sb.innerHTML=h;
+}
+function calcRet(id,odds){const v=parseFloat(document.getElementById('sk_'+id)?.value)||0;const r=document.getElementById('r_'+id);if(r)r.textContent=v?'£'+(v*odds).toFixed(2):'–';}
+
+function toggleSlip(){document.getElementById('slip').classList.toggle('open');}
+
+/* OC BUTTON */
+function oc(id,mkt,sel,odds,cls){
+  if(odds===null||odds===undefined)return'<button class="oc nil">—</button>';
+  const sc=SLIP[id]?'sel ':'',ec=cls||'';
+  const ei=String(id).replace(/'/g,"\\'"),em=mkt.replace(/'/g,"\\'"),es=sel.replace(/'/g,"\\'");
+  return`<button class="oc ${sc}${ec}" data-sid="${ei}" onclick="tog('${ei}','${em}','${es}',${odds})">${d(odds)}</button>`;
+}
+
+/* INNER TAB */
+function iTab(el,base,target){
+  el.closest('.itabs').querySelectorAll('.itab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  const par=el.closest('.cpn-body')||el.closest('.pg');
+  par.querySelectorAll('.ipane').forEach(p=>{if(p.id&&p.id.startsWith(base))p.classList.remove('on');});
+  document.getElementById(target)?.classList.add('on');
+}
+
+/* COUPON */
+function tCpn(id){
+  const b=document.getElementById('cb-'+id),ch=document.querySelector('#cpn-'+id+' .cpn-chev');
+  if(b){b.classList.toggle('open');if(ch)ch.classList.toggle('open',b.classList.contains('open'));}
+}
+
+/* GROUP CARD HELPER */
+function gcMatch(arr,p1n,p2n,pfx){
+  let h='<div class="gg">';
+  arr.forEach((m,i)=>{
+    const flag1=PL.find(p=>p.name===m.p1)?.flag||'';
+    const flag2=PL.find(p=>p.name===m.p2)?.flag||'';
+    h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">${flag1} ${m.p1.split(' ').pop()} v ${flag2} ${m.p2.split(' ').pop()}</span><span class="gc-lbl">${pfx}</span></div>`;
+    h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${flag1} ${m.p1}</div></div>${oc(pfx+'_'+i+'_1',pfx,m.p1,m.win1)}</div>`;
+    if(m.tie!==undefined)h+=`<div class="tie-row"><span class="tie-lbl">Tie / Dead Heat</span>${oc(pfx+'_'+i+'_t',pfx,'Tie',m.tie)}</div>`;
+    h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${flag2} ${m.p2}</div></div>${oc(pfx+'_'+i+'_2',pfx,m.p2,m.win2)}</div>`;
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+
+/* ═══════════════════════════════════════════
+   RENDER FUNCTIONS
+═══════════════════════════════════════════ */
+function renderOutrights(){
+  let h='<table class="mt"><thead><tr><th class="l" style="width:26px">#</th><th class="l">Player</th><th>Win</th><th>Enh Win</th><th>EW 6pl</th><th>EW 8pl</th><th>EW 10pl</th></tr></thead><tbody>';
+  PL.forEach((p,i)=>h+=`<tr><td class="l"><span class="rnk ${i<3?'top':''}">${i+1}</span></td><td class="l">${p.flag} ${p.name}</td><td>${oc('w_'+i,'Win',p.name,p.win,'grn')}</td><td>${oc('e_'+i,'Enhanced Win',p.name,p.enh,'enh')}</td><td><span style="font-family:var(--mono);font-size:11px;color:#777">${p.ew_d||'—'}</span></td><td><span style="font-family:var(--mono);font-size:11px;color:#777">${p.ew_e||'—'}</span></td><td><span style="font-family:var(--mono);font-size:11px;color:#777">${p.ew_f||'—'}</span></td></tr>`);
+  document.getElementById('outrights-c').innerHTML=h+'</tbody></table>';
+}
+
+function renderTopFinish(){
+  const MK=['Top 3','Top 5','Top 10','Top 20'],DH=['t3dh','t5dh','t10dh','t20dh'],TI=['t3ti','t5ti','t10ti','t20ti'];
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'tf\',\'tf0\')">Dead Heat Payout</div><div class="itab" onclick="iTab(this,\'tf\',\'tf1\')">Full Payout (Ties)</div></div>';
+  [DH,TI].forEach((keys,ti)=>{
+    h+=`<div class="ipane ${ti===0?'on':''}" id="tf${ti}"><table class="mt"><thead><tr><th class="l">Player</th>${MK.map(m=>'<th>'+m+'</th>').join('')}</tr></thead><tbody>`;
+    PL.forEach((p,i)=>h+=`<tr><td class="l">${p.flag} ${p.name}</td>${keys.map((k,ki)=>'<td>'+oc(`tf${ti}_${ki}_${i}`,MK[ki],p.name,p[k])+'</td>').join('')}</tr>`);
+    h+='</tbody></table></div>';
+  });
+  document.getElementById('topfinish-c').innerHTML=h;
+}
+
+function renderRounds(){
+  const O=[['FRL','frl'],['RL2','rl2'],['RL3','rl3']],W=[['FRL+Win','frl_w'],['RL2+Win','rl2w'],['RL3+Win','rl3w']];
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'rl\',\'rl0\')">Round Leader</div><div class="itab" onclick="iTab(this,\'rl\',\'rl1\')">With Win Combo</div></div>';
+  [O,W].forEach((cols,ti)=>{
+    h+=`<div class="ipane ${ti===0?'on':''}" id="rl${ti}"><table class="mt"><thead><tr><th class="l">Player</th>${cols.map(c=>'<th>'+c[0]+'</th>').join('')}</tr></thead><tbody>`;
+    PL.forEach((p,i)=>h+=`<tr><td class="l">${p.flag} ${p.name}</td>${cols.map((c,ci)=>'<td>'+oc(`rl${ti}_${ci}_${i}`,c[0],p.name,p[c[1]])+'</td>').join('')}</tr>`);
+    h+='</tbody></table></div>';
+  });
+  document.getElementById('rounds-c').innerHTML=h;
+}
+
+function renderScore(){
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'sc\',\'sc0\')">Lowest Round</div><div class="itab" onclick="iTab(this,\'sc\',\'sc1\')">Wire to Wire / Final Pair</div><div class="itab" onclick="iTab(this,\'sc\',\'sc2\')">Make the Cut</div></div>';
+  // Tab 0: Low Round
+  h+=`<div class="ipane on" id="sc0"><table class="mt"><thead><tr><th class="l">Player</th><th>Low R2</th><th>Low R3</th><th>Low R4</th></tr></thead><tbody>`;
+  PL.filter(p=>p.lr2||p.lr3||p.lr4).forEach((p,i)=>h+=`<tr><td class="l">${p.flag} ${p.name}</td><td>${oc('lr2_'+i,'Low R2',p.name,p.lr2)}</td><td>${oc('lr3_'+i,'Low R3',p.name,p.lr3)}</td><td>${oc('lr4_'+i,'Low R4',p.name,p.lr4)}</td></tr>`);
+  h+='</tbody></table></div>';
+  // Tab 1: W2W/FP
+  h+=`<div class="ipane" id="sc1"><div class="notice">Wire to Wire: lead after R1, R2, R3 and win. Final Pair: in last group Sunday.</div><table class="mt"><thead><tr><th class="l">Player</th><th>Wire to Wire</th><th>Final Pairing</th></tr></thead><tbody>`;
+  PL.filter(p=>p.w2w||p.fp).forEach((p,i)=>h+=`<tr><td class="l">${p.flag} ${p.name}</td><td>${oc('w2w_'+i,'Wire to Wire',p.name,p.w2w)}</td><td>${oc('fp_'+i,'Final Pairing',p.name,p.fp)}</td></tr>`);
+  h+='</tbody></table></div>';
+  // Tab 2: Cut
+  h+=`<div class="ipane" id="sc2"><div class="notice">Top 65 and ties make the cut after Round 2.</div><table class="mt"><thead><tr><th class="l">Player</th><th>Make Cut</th><th>Miss Cut</th></tr></thead><tbody>`;
+  PL.filter(p=>p.cy||p.cn).forEach((p,i)=>h+=`<tr><td class="l">${p.flag} ${p.name}</td><td>${oc('cy_'+i,'Make Cut',p.name,p.cy,'lo')}</td><td>${oc('cn_'+i,'Miss Cut',p.name,p.cn,'hi')}</td></tr>`);
+  h+='</tbody></table></div>';
+  document.getElementById('score-c').innerHTML=h;
+}
+
+function renderBwo(){
+  let h=`<div class="notice">Win market excluding the named player(s). Prices from sheet Cols V–W.</div><table class="mt"><thead><tr><th class="l">Player</th><th>Without ${PL[0].name}</th><th>Without ${PL[0].name} &amp; ${PL[1].name}</th></tr></thead><tbody>`;
+  PL.slice(2).filter(p=>p.wo1||p.wo2).forEach((p,i)=>h+=`<tr><td class="l">${p.flag} ${p.name}</td><td>${oc('wo1_'+i,'Without Fav',p.name,p.wo1)}</td><td>${oc('wo2_'+i,'Without Top-2',p.name,p.wo2)}</td></tr>`);
+  document.getElementById('bwo-c').innerHTML=h+'</tbody></table>';
+}
+
+function renderCats(){
+  function buildCat(pKey,pfx,mkt){
+    const groups={};
+    PL.forEach(p=>{
+      const v=p[pKey];if(v===null||v===undefined)return;
+      const gk=pKey==='tn'?p.nat:pKey==='tr'?p.reg:p.cont;
+      if(!groups[gk])groups[gk]=[];
+      groups[gk].push({...p,co:v});
+    });
+    let h='';
+    Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([k,ps])=>{
+      h+=`<div class="sub-hdr">${ps[0].flag} ${k} <span class="info-pill">${ps.length}</span></div>`;
+      ps.sort((a,b)=>a.co-b.co).forEach((p,i)=>h+=`<div class="out-row"><span class="out-name">${p.flag} ${p.name}</span>${oc('cat_'+pfx+'_'+k.replace(/[\s&]/g,'')+'_'+i,mkt+' — '+k,p.name,p.co)}</div>`);
+    });
+    return h;
+  }
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'ct\',\'ct0\')">Nationality</div><div class="itab" onclick="iTab(this,\'ct\',\'ct1\')">Region</div><div class="itab" onclick="iTab(this,\'ct\',\'ct2\')">Continent</div></div>';
+  h+=`<div class="ipane on" id="ct0">${buildCat('tn','nat','Best Nationality')}</div>`;
+  h+=`<div class="ipane" id="ct1">${buildCat('tr','reg','Best Region')}</div>`;
+  h+=`<div class="ipane" id="ct2">${buildCat('tc','cont','Best Continent')}</div>`;
+  document.getElementById('cats-c').innerHTML=h;
+}
+
+function renderTwoBall(){
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'tb2\',\'tb20\')">Win / Draw / DNB</div><div class="itab" onclick="iTab(this,\'tb2\',\'tb21\')">Lead Markets</div><div class="itab" onclick="iTab(this,\'tb2\',\'tb22\')">Winning Margin</div></div>';
+  // Tab 0: Win/Draw/DNB
+  h+=`<div class="ipane on" id="tb20"><div class="gg">`;
+  TB2.forEach((m,i)=>{
+    const f1=PL.find(p=>p.name===m.p1)?.flag||'';const f2=PL.find(p=>p.name===m.p2)?.flag||'';
+    h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">${f1} ${m.p1.split(' ').pop()} v ${f2} ${m.p2.split(' ').pop()}</span><span class="gc-lbl">2-Ball R1</span></div>`;
+    h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${f1} ${m.p1}</div><div class="gc-nat">Win ${d(m.win1)} · DNB ${d(m.dnb1)}</div></div><div style="display:flex;gap:4px">${oc('tb_w_'+i+'_1','2-Ball Win',m.p1,m.win1)}${oc('tb_d_'+i+'_1','2-Ball DNB',m.p1+' DNB',m.dnb1)}</div></div>`;
+    h+=`<div class="tie-row"><span class="tie-lbl">Tie / Dead Heat</span>${oc('tb_t_'+i,'2-Ball Tie','Tie',m.tie)}</div>`;
+    h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${f2} ${m.p2}</div><div class="gc-nat">Win ${d(m.win2)} · DNB ${d(m.dnb2)}</div></div><div style="display:flex;gap:4px">${oc('tb_w_'+i+'_2','2-Ball Win',m.p2,m.win2)}${oc('tb_d_'+i+'_2','2-Ball DNB',m.p2+' DNB',m.dnb2)}</div></div>`;
+    h+='</div>';
+  });
+  h+='</div></div>';
+  // Tab 1: Lead markets (first match only has full data)
+  h+=`<div class="ipane" id="tb21"><div class="notice">Lead after hole 1, win hole 1, lead after hole 3/6/9 — first match has full data.</div><div class="gg">`;
+  const m=TB2[0];
+  const f1=PL.find(p=>p.name===m.p1)?.flag||'';const f2=PL.find(p=>p.name===m.p2)?.flag||'';
+  const lmkts=[['Lead H1','lead1_1','lead1_2'],['Win H1','h1_1','h1_2'],['Lead H3','h3_1','h3_2'],['Lead H6','h6_1','h6_2'],['Lead H9','h9_1','h9_2']];
+  lmkts.forEach(([lbl,k1,k2])=>{
+    h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">${lbl} — ${m.p1.split(' ').pop()} v ${m.p2.split(' ').pop()}</span><span class="gc-lbl">2-Ball R1</span></div>`;
+    h+=`<div class="gc-row"><span class="gc-inf"><div class="gc-nm">${f1} ${m.p1}</div></span>${oc('tblm_'+lbl+'_1',lbl,m.p1,m[k1])}</div>`;
+    h+=`<div class="gc-row"><span class="gc-inf"><div class="gc-nm">${f2} ${m.p2}</div></span>${oc('tblm_'+lbl+'_2',lbl,m.p2,m[k2])}</div>`;
+    h+='</div>';
+  });
+  h+='</div></div>';
+  // Tab 2: Winning margin
+  h+=`<div class="ipane" id="tb22"><div class="notice">Winning margin markets for ${m.p1} v ${m.p2}.</div><table class="mt"><thead><tr><th class="l">Margin</th><th>${m.p1.split(' ').pop()}</th><th>${m.p2.split(' ').pop()}</th></tr></thead><tbody>`;
+  [['Win by 1','wm1_1','wm1_2'],['Win by 2','wm2_1','wm2_2'],['Win by 3','wm3_1','wm3_2'],['Win by 4+','wm4p_1','wm4p_2']].forEach(([lbl,k1,k2])=>h+=`<tr><td class="l">${lbl}</td><td>${oc('wm_'+k1,'WM '+lbl,m.p1+' by '+lbl,m[k1])}</td><td>${oc('wm_'+k2,'WM '+lbl,m.p2+' by '+lbl,m[k2])}</td></tr>`);
+  h+='</tbody></table></div>';
+  document.getElementById('twoball-c').innerHTML=h;
+}
+
+function renderThreeBall(){
+  let h='<div class="gg">';
+  TB3.forEach((g,gi)=>{
+    const flags=g.players.map(p=>PL.find(x=>x.name===p.name)?.flag||'');
+    h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">Group ${g.grp} — ${g.players.map((p,i)=>flags[i]+' '+p.name.split(' ').pop()).join(' / ')}</span><span class="gc-lbl">3-Ball R1</span></div>`;
+    g.players.forEach((p,pi)=>h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${flags[pi]} ${p.name}</div><div class="gc-nat">Outright: ${d(p.out)}</div></div>${oc('3b_'+gi+'_'+pi,'3-Ball Win',p.name,p.win)}</div>`);
+    h+=`<div class="side-box"><div class="side-h">DNB &amp; Double Chance</div>`;
+    // Show DNB P1vP2, P1vP3, P2vP3
+    const dnbLabels=['P1 v P2','P1 v P3','P2 v P3'];
+    const dnbPairs=[[0,1],[0,2],[1,2]];
+    dnbPairs.forEach(([a,b],di)=>{
+      const od=g.dnb[a]?.[b===1?1:b===2?1:0];
+      if(od)h+=`<div class="side-r"><span class="side-mk">${g.players[a].name.split(' ').pop()} DNB vs ${g.players[b].name.split(' ').pop()}</span>${oc('3dnb_'+gi+'_'+di,'3-Ball DNB',g.players[a].name+' DNB vs '+g.players[b].name,od)}</div>`;
+    });
+    h+='</div></div>';
+  });
+  document.getElementById('threeball-c').innerHTML=h+'</div>';
+}
+
+function renderSixs(){
+  let h='<div class="gg">';
+  TS6.forEach((g,gi)=>{
+    h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">Group ${g.grp}</span><span class="gc-lbl">Six Shooter R1 · α-model</span></div>`;
+    g.players.forEach((p,pi)=>{
+      const flag=PL.find(x=>x.name===p.name)?.flag||'';
+      h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${flag} ${p.name}</div><div class="gc-nat">Outright: ${d(p.out)}</div></div>${oc('6s_'+gi+'_'+pi,'Six Shooter Grp '+g.grp,p.name,p.win)}</div>`;
+    });
+    h+='</div>';
+  });
+  document.getElementById('sixs-c').innerHTML=h+'</div>';
+}
+
+function renderM72h(){
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'m72\',\'m720\')">3-Way (incl. Tie)</div><div class="itab" onclick="iTab(this,\'m72\',\'m721\')">Draw No Bet</div></div>';
+  ['m720','m721'].forEach((id,ti)=>{
+    const is3w=ti===0;
+    h+=`<div class="ipane ${ti===0?'on':''}" id="${id}"><div class="gg">`;
+    TM72.forEach((m,i)=>{
+      const f1=PL.find(p=>p.name===m.p1)?.flag||'';const f2=PL.find(p=>p.name===m.p2)?.flag||'';
+      const w1=is3w?m.win1:m.dnb1,w2=is3w?m.win2:m.dnb2;
+      h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">${f1} ${m.p1.split(' ').pop()} v ${f2} ${m.p2.split(' ').pop()}</span><span class="gc-lbl">72H Match</span></div>`;
+      h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${f1} ${m.p1}</div></div>${oc('m72_'+id+'_'+i+'_1',is3w?'72H Match 3-Way':'72H Match DNB',m.p1,w1)}</div>`;
+      if(is3w)h+=`<div class="tie-row"><span class="tie-lbl">Tie / Dead Heat</span>${oc('m72_tie_'+i,'72H Match 3-Way','Tie',m.tie)}</div>`;
+      h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${f2} ${m.p2}</div></div>${oc('m72_'+id+'_'+i+'_2',is3w?'72H Match 3-Way':'72H Match DNB',m.p2,w2)}</div>`;
+      h+='</div>';
+    });
+    h+='</div></div>';
+  });
+  document.getElementById('m72h-c').innerHTML=h;
+}
+
+function renderGrp72h(){
+  let h='<div class="gg">';
+  TG72.forEach((g,gi)=>{
+    h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">${g.grp}</span><span class="gc-lbl">72H Group Win · α-model</span></div>`;
+    g.players.forEach((p,pi)=>{
+      const flag=PL.find(x=>x.name===p.name)?.flag||'';
+      h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${flag} ${p.name}</div></div>${oc('g72_'+gi+'_'+pi,'72H Group '+g.grp,p.name,p.win)}</div>`;
+    });
+    h+='</div>';
+  });
+  document.getElementById('grp72h-c').innerHTML=h+'</div>';
+}
+
+function renderMatchR1(){
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'mr1\',\'mr10\')">Win / Draw / DNB</div></div>';
+  h+=`<div class="ipane on" id="mr10"><div class="gg">`;
+  TMR1.forEach((m,i)=>{
+    const f1=PL.find(p=>p.name===m.p1)?.flag||'';const f2=PL.find(p=>p.name===m.p2)?.flag||'';
+    h+=`<div class="gc"><div class="gc-h"><span class="gc-hn">${f1} ${m.p1.split(' ').pop()} v ${f2} ${m.p2.split(' ').pop()}</span><span class="gc-lbl">18H Match R1</span></div>`;
+    h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${f1} ${m.p1}</div><div class="gc-nat">Win ${d(m.win1)} · DNB ${d(m.dnb1)}</div></div><div style="display:flex;gap:4px">${oc('mr1_w_'+i+'_1','Match R1 Win',m.p1,m.win1)}${oc('mr1_d_'+i+'_1','Match R1 DNB',m.p1+' DNB',m.dnb1)}</div></div>`;
+    h+=`<div class="tie-row"><span class="tie-lbl">Tie / Dead Heat</span>${oc('mr1_t_'+i,'Match R1 Tie','Tie',m.tie)}</div>`;
+    h+=`<div class="gc-row"><div class="gc-inf"><div class="gc-nm">${f2} ${m.p2}</div><div class="gc-nat">Win ${d(m.win2)} · DNB ${d(m.dnb2)}</div></div><div style="display:flex;gap:4px">${oc('mr1_w_'+i+'_2','Match R1 Win',m.p2,m.win2)}${oc('mr1_d_'+i+'_2','Match R1 DNB',m.p2+' DNB',m.dnb2)}</div></div>`;
+    h+='</div>';
+  });
+  document.getElementById('matchr1-c').innerHTML=h+'</div></div>';
+}
+
+function renderSpecials(){
+  const secs=[
+    {h:'Winning Nationality',data:PNATION,pfx:'nat'},
+    {h:'Winning Region',data:PREGION,pfx:'reg'},
+    {h:'Winning Continent',data:PCONT,pfx:'cont'},
+  ];
+  let h='<div class="itabs"><div class="itab on" onclick="iTab(this,\'sp\',\'sp0\')">Nationality/Region/Cont</div><div class="itab" onclick="iTab(this,\'sp\',\'sp1\')">Vs The Field</div><div class="itab" onclick="iTab(this,\'sp\',\'sp2\')">Forecast 1+2</div><div class="itab" onclick="iTab(this,\'sp\',\'sp3\')">Winning Margin &amp; Playoff</div><div class="itab" onclick="iTab(this,\'sp\',\'sp4\')">Wire to Wire</div></div>';
+  // Tab 0
+  h+='<div class="ipane on" id="sp0">';
+  secs.forEach(sec=>{
+    h+=`<div class="sub-hdr">${sec.h}</div>`;
+    sec.data.forEach((r,i)=>h+=`<div class="out-row"><span class="out-name">${r.sel}</span>${oc('sp_'+sec.pfx+'_'+i,sec.h,r.sel,r.price)}</div>`);
+  });
+  h+='</div>';
+  // Tab 1: Vs field
+  h+=`<div class="ipane" id="sp1"><div class="sub-hdr">Favourite(s) vs The Field</div>`;
+  PVSFIELD.forEach((r,i)=>h+=`<div class="sr-row"><span class="sr-name">${r.sel}</span><div class="sr-odds">${oc('vtf_f_'+i,'Vs Field',r.sel+' (Fav)',r.fav)}${oc('vtf_c_'+i,'Vs Field',r.sel+' (Field)',r.field)}</div></div>`);
+  h+='</div>';
+  // Tab 2: Forecasts
+  h+=`<div class="ipane" id="sp2"><div class="sub-hdr">Straight Forecast (SFC) and Reverse Forecast (RFC)</div><table class="mt"><thead><tr><th class="l">Pairing</th><th>SFC</th><th>RFC</th></tr></thead><tbody>`;
+  PFORECAST.filter(r=>r.sfc).forEach((r,i)=>h+=`<tr><td class="l">${r.sel}</td><td>${oc('sfc_'+i,'Forecast (SFC)',r.sel,r.sfc)}</td><td>${oc('rfc_'+i,'Forecast (RFC)',r.sel,r.rfc)}</td></tr>`);
+  h+='</tbody></table></div>';
+  // Tab 3: Margin + Playoff
+  h+=`<div class="ipane" id="sp3"><div class="sub-hdr">Winning Margin</div>`;
+  PMARGIN.forEach((r,i)=>h+=`<div class="sr-row"><span class="sr-name">${r.sel}</span><div class="sr-odds">${oc('wm_'+i,'Winning Margin',r.sel,r.price)}</div></div>`);
+  h+=`<div class="sub-hdr">Playoff</div>`;
+  PPLAYOFF.forEach((r,i)=>h+=`<div class="sr-row"><span class="sr-name">${r.sel}</span><div class="sr-odds">${oc('po_'+i,'Playoff',r.sel,r.price)}</div></div>`);
+  h+='</div>';
+  // Tab 4: W2W + Final pair
+  h+=`<div class="ipane" id="sp4"><div class="sub-hdr">Wire to Wire</div>`;
+  PW2W.forEach((r,i)=>h+=`<div class="sr-row"><span class="sr-name">${r.sel}</span><div class="sr-odds">${oc('w2w_sp_'+i,'Wire to Wire',r.sel,r.price)}</div></div>`);
+  h+=`<div class="sub-hdr">Winner from Final Pairing</div>`;
+  PFINAL.forEach((r,i)=>h+=`<div class="sr-row"><span class="sr-name">${r.sel}</span><div class="sr-odds">${oc('fp_sp_'+i,'Final Pair',r.sel,r.price)}</div></div>`);
+  h+='</div>';
+  document.getElementById('specials-c').innerHTML=h;
+}
+
+function renderProps(){
+  let h='<table class="mt"><thead><tr><th class="l">Player</th><th>Score Line</th><th>Under</th><th>Over</th><th>Birdies</th><th>Under</th><th>Over</th><th>Bogeys</th><th>Under</th><th>Over</th></tr></thead><tbody>';
+  PPR.forEach((p,i)=>h+=`<tr><td class="l">${PL.find(x=>x.name===p.name)?.flag||''} ${p.name}</td><td style="font-family:var(--mono);font-size:11px">${p.sl}</td><td>${oc('pp_su_'+i,'R1 Score',p.name+' Under '+p.sl,p.su,'lo')}</td><td>${oc('pp_so_'+i,'R1 Score',p.name+' Over '+p.sl,p.so,'hi')}</td><td style="font-family:var(--mono);font-size:11px">${p.bl}</td><td>${oc('pp_bu_'+i,'R1 Birdies',p.name+' Under '+p.bl+' Birdies',p.bu,'lo')}</td><td>${oc('pp_bo_'+i,'R1 Birdies',p.name+' Over '+p.bl+' Birdies',p.bo,'hi')}</td><td style="font-family:var(--mono);font-size:11px">${p.gl}</td><td>${oc('pp_gu_'+i,'R1 Bogeys',p.name+' Under '+p.gl+' Bogeys',p.gu,'lo')}</td><td>${oc('pp_go_'+i,'R1 Bogeys',p.name+' Over '+p.gl+' Bogeys',p.go,'hi')}</td></tr>`);
+  document.getElementById('props-c').innerHTML=h+'</tbody></table>';
+}
+
+function renderPlayerCard(){
+  const p=PL[0];
+  let h=`<div class="pcrd"><div class="pcard-top"><div class="pcard-av">SS</div><div><div class="pcard-nm">🇺🇸 Scottie Scheffler</div><div class="pcard-meta">United States · World No. 1</div></div><div class="pcard-win"><div class="pcard-wl">Win</div><div class="pcard-wp">${d(p.win)}</div></div></div><div class="pcard-grid">`;
+  const groups=[
+    {t:'Outright',rows:[['Win',p.win,'grn'],['Enhanced Win',p.enh,'enh'],['EW 6pl (1/5)',p.ew_d,''],[' EW 8pl (1/5)',p.ew_e,''],['EW 10pl (1/5)',p.ew_f,'']]},
+    {t:'Top Finish',rows:[['Top 3 DH',p.t3dh,''],['Top 3 Ties',p.t3ti,''],['Top 5 DH',p.t5dh,''],['Top 5 Ties',p.t5ti,''],['Top 10 DH',p.t10dh,''],['Top 10 Ties',p.t10ti,''],['Top 20 DH',p.t20dh,''],['Top 20 Ties',p.t20ti,'']]},
+    {t:'Round Leaders',rows:[['FRL',p.frl,''],['FRL + Win',p.frl_w,''],['RL2',p.rl2,''],['RL2 + Win',p.rl2w,''],['RL3',p.rl3,''],['RL3 + Win',p.rl3w,'']]},
+    {t:'Score Markets',rows:[['Low R2',p.lr2,''],['Low R3',p.lr3,''],['Low R4',p.lr4,''],['Wire to Wire',p.w2w,''],['Final Pairing',p.fp,'']]},
+    {t:'Make the Cut',rows:[['Make Cut',p.cy,'lo'],['Miss Cut',p.cn,'hi']]},
+    {t:'Winning Margin',rows:[['Win by Playoff',24,''],['Win by 1',4.2,''],['Win by 2',4.8,''],['Win by 3',7.6,''],['Win by 4+',9.8,'']]},
+    {t:'Category',rows:[['Top Nation',p.tn,''],['Top Region',p.tr,''],['Top Continent',p.tc,'']]},
+    {t:'Score Bands',rows:[['69 or better',2.58,'lo'],['70–71',3.01,''],['72 or worse',2.57,'hi'],['Under 66.5',null,'']]},
+    {t:'R1 Specials',rows:[['Bogey-free round',8.8,''],['An Eagle',4.95,''],['Under every Par 5',5.47,''],['Birdie any Par 3',7.51,''],['Birdie 1st hole',2.47,''],['3 consecutive birdies',6.58,'']]},
+  ];
+  groups.forEach(g=>{
+    h+=`<div class="pmkc"><div class="pmkh">${g.t}</div>`;
+    g.rows.forEach((r,i)=>h+=`<div class="pmkr"><span class="pmkr-n">${r[0]}</span>${r[1]?oc('pc_'+g.t.replace(/\s/g,'')+'_'+i,'Player Card: '+r[0],r[0],r[1],r[2]):'<span style="color:#ccc;font-size:11px">—</span>'}</div>`);
+    h+='</div>';
+  });
+  document.getElementById('playercard-c').innerHTML=h+'</div></div>';
+}
+
+function renderMultiples(){
+  const S=[
+    {id:'dbl',fold:'2-Fold Double',mkt:'Top 3 Double',desc:'Both must finish top 3',legs:2,key:'t3dh'},
+    {id:'tbl',fold:'3-Fold Treble',mkt:'Top 5 Treble',desc:'All 3 must finish top 5',legs:3,key:'t5dh'},
+    {id:'5f',fold:'5-Fold Fivefold',mkt:'Top 10 Fivefold',desc:'All 5 must finish top 10',legs:5,key:'t10dh'},
+  ];
+  let h='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;">';
+  S.forEach(s=>{
+    h+=`<div style="border:1px solid var(--brd);border-radius:4px;overflow:hidden;"><div style="background:var(--g);padding:10px 12px;"><div style="font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);">${s.fold}</div><div style="font-family:var(--cond);font-size:16px;font-weight:800;color:#fff;">${s.mkt}</div><div style="font-size:9px;color:rgba(255,255,255,.4);margin-top:1px;">${s.desc}</div></div>`;
+    for(let i=0;i<s.legs;i++){
+      h+=`<div style="display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:5px;padding:6px 10px;border-bottom:1px solid var(--brd);"><span style="font-family:var(--mono);font-size:9px;color:var(--txt3);">${String(i+1).padStart(2,'0')}</span><select style="font-size:11px;border:none;outline:none;background:transparent;cursor:pointer;width:100%;" data-sec="${s.id}" data-key="${s.key}" onchange="rcA('${s.id}')"><option value="">— Select player</option>${PL.filter(p=>p[s.key]).map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select><span id="ao_${s.id}_${i}" style="font-family:var(--mono);font-size:10px;color:var(--txt3);">—</span></div>`;
+    }
+    h+=`<div style="background:#fffbe6;border-top:1px solid rgba(184,150,12,.18);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);">Acca Price</span><span id="ap_${s.id}" style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--gold);">—</span></div></div>`;
+  });
+  document.getElementById('multiples-c').innerHTML=h+'</div>';
+}
+
+function rcA(sid){
+  const sels=document.querySelectorAll('[data-sec="'+sid+'"]'),pr=document.getElementById('ap_'+sid);
+  let prod=1,all=true;
+  sels.forEach((s,i)=>{
+    const oe=document.getElementById('ao_'+sid+'_'+i);
+    if(!s.value){all=false;if(oe)oe.textContent='—';return;}
+    const od=PL[+s.value][s.dataset.key];
+    if(oe&&od)oe.textContent=d(od);else if(oe)oe.textContent='—';
+    if(od)prod*=od;else all=false;
+  });
+  if(pr)pr.textContent=all?(Math.round(prod*100)/100).toFixed(2):'—';
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function buildAll(){
+  renderOutrights();renderTopFinish();renderRounds();renderScore();renderBwo();renderCats();
+  renderTwoBall();renderThreeBall();renderSixs();renderM72h();renderGrp72h();renderMatchR1();
+  renderSpecials();renderProps();renderPlayerCard();renderMultiples();
+}
+
+function showPg(id){
+  document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.nl').forEach(e=>e.classList.remove('on'));
+  document.getElementById('pg-'+id)?.classList.add('on');
+  document.querySelector(`.nl[onclick*="'${id}'"]`)?.classList.add('on');
+  document.getElementById('main').scrollTo(0,0);
+}
+
+buildAll();
+upSlip();
+</script>
+</body>
+</html>
